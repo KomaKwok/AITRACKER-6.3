@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-08-30T05:49:41.646Z",
+  "refreshedAt": "2026-11-02T07:54:18.029Z",
   "entries": [
     {
       "company": "OpenAI",
@@ -12,26 +12,32 @@
       "sourceUrl": "https://developers.openai.com/api/docs/models",
       "officialUpdatedAt": null,
       "verifiedAt": "2026-08-30T05:49:41.646Z",
-      "verificationStatus": "verified",
-      "verificationMessage": "Official page fetched and flagship price parsed successfully.",
-      "lastAttemptedAt": "2026-08-30T05:49:41.646Z",
-      "priceChangedAt": "2026-08-22T02:32:33.692Z"
+      "verificationStatus": "stale",
+      "verificationMessage": "Fetch failed for https://developers.openai.com/api/docs/models after 3 attempts: HTTP 403 | Error: HTTP 403 | HTTP 403 | HTTP 403",
+      "lastAttemptedAt": "2026-11-02T07:54:18.029Z",
+      "priceChangedAt": "2026-08-22T02:32:33.692Z",
+      "parsedAt": "2026-09-18T09:39:12.031Z",
+      "evidenceExcerpt": "GPT-5.6 Sol Flagship model for complex professional work Model ID gpt-5.6-sol Alias gpt-5.6 Reasoning none low medium high xhigh max Input price $4 / Input MTok Output price $20 / Output MTok Max output 128K tokens Context window 1.05M Knowledge cutoff Feb 16, 2026 Tools Functions, Web search, File search, Computer use GPT-5.6 Terra GPT-5.6 model that balances intelligence and cost Model ID gpt-5.6-terra Reasoning none low medium high xhigh max Input price $2 / Input MTok Output price $12 / Output MTok Max output 128K tokens Context window 1.05M Knowledge cutoff Feb 16, 2026 Tools Functions, Web search, File search, Computer use GPT-5.6 Luna GPT-5.6 model optimized for cost-sensitive workloads Model ID gpt-5.6-luna Reasoning none low medium high xhigh max Input price $0.20 / Input MTok Output price $1.20 / Output MTok Max output 128K tokens Context window 1.05M Knowledge cutoff Feb 16, 2026 Tools Functions, Web search, File search, Computer use View more Specialized models Purpose-built for specific tasks. OpenAI Daybreak Advanced cyber models for defenders GPT-5.6 Cyber Our most advanced cybersecurity model for authorized vulnerability research and security testing. Daybreak Red An alias for advanced cybersecurity models for authorized vulnerability research and security testing. Daybreak Blue An alias for flagship general-purpose models with safeguards for defensive cybersecurity work. Life sciences Models for life sciences research GPT-Rosalind Life sciences reasoning for approved organizations Image Models for image generation and editing GPT-Image-2.5 Sunburst Our most",
+      "scopeConfirmed": false
     },
     {
       "company": "Anthropic",
       "anchorLabel": "Flagship",
-      "product": "Claude Opus 5",
-      "headlinePrice": "$5 / 1M input",
-      "secondaryPrice": "$25 / 1M output",
+      "product": "Claude Opus 5.5",
+      "headlinePrice": "$8 / 1M input",
+      "secondaryPrice": "$40 / 1M output",
       "basis": "API token",
-      "note": "Official Claude API base input and output token rates.",
+      "note": "按明确输入/输出表头提取；上下文、缓存及其他适用条件需核对官方文档。",
       "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
       "officialUpdatedAt": null,
       "verifiedAt": "2026-08-30T05:49:41.646Z",
-      "verificationStatus": "verified",
-      "verificationMessage": "Official page fetched and flagship price parsed successfully.",
-      "lastAttemptedAt": "2026-08-30T05:49:41.646Z",
-      "priceChangedAt": "2026-08-22T02:42:12.378Z"
+      "verificationStatus": "parsed",
+      "verificationMessage": "已获取官方页面并提取价格，尚未完整核实上下文、缓存、地区和促销条件；不等同于人工核验。",
+      "lastAttemptedAt": "2026-11-02T07:54:18.029Z",
+      "priceChangedAt": "2026-10-15T03:20:27.829Z",
+      "evidenceExcerpt": "Model | Input | Output → Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok",
+      "parsedAt": "2026-11-02T07:54:18.029Z",
+      "scopeConfirmed": false
     },
     {
       "company": "腾讯混元",
@@ -40,14 +46,17 @@
       "headlinePrice": "¥1 / 1M input",
       "secondaryPrice": "¥4 / 1M output",
       "basis": "API token",
-      "note": "Tencent TokenHub flagship text model, online inference in Guangzhou.",
+      "note": "按明确输入/输出表头提取；地域与计费档位需核对官方文档。",
       "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
-      "officialUpdatedAt": "2026-08-28T06:28:00.000Z",
+      "officialUpdatedAt": "2026-10-13T07:50:30.000Z",
       "verifiedAt": "2026-08-30T05:49:41.646Z",
-      "verificationStatus": "verified",
-      "verificationMessage": "Official page fetched and flagship price parsed successfully.",
-      "lastAttemptedAt": "2026-08-30T05:49:41.646Z",
-      "priceChangedAt": "2026-08-22T00:00:00.000Z"
+      "verificationStatus": "stale",
+      "verificationMessage": "Official page loaded, but the flagship price row could not be parsed.",
+      "lastAttemptedAt": "2026-11-02T07:54:18.029Z",
+      "priceChangedAt": "2026-08-22T00:00:00.000Z",
+      "evidenceExcerpt": "模型名称 | 条件 （token） | 峰谷计费 | 推理输入 （元/百万 tokens） | 推理输出 （元/百万 tokens） | 缓存命中 （元/百万 tokens） → Hy3 | - | - | 1 | 4 | 0.25",
+      "parsedAt": "2026-10-16T08:24:39.089Z",
+      "scopeConfirmed": false
     },
     {
       "company": "DeepSeek",
@@ -60,9 +69,9 @@
       "sourceUrl": "https://www.deepseek.com/platform/",
       "officialUpdatedAt": null,
       "verifiedAt": "2026-08-30T05:49:41.646Z",
-      "verificationStatus": "verified",
-      "verificationMessage": "Official page fetched and flagship price parsed successfully.",
-      "lastAttemptedAt": "2026-08-30T05:49:41.646Z",
+      "verificationStatus": "stale",
+      "verificationMessage": "Official page loaded, but the flagship price row could not be parsed.",
+      "lastAttemptedAt": "2026-11-02T07:54:18.029Z",
       "priceChangedAt": "2026-08-22T02:42:12.378Z"
     },
     {
@@ -76,9 +85,9 @@
       "sourceUrl": "https://platform.minimax.io/docs/guides/pricing-paygo",
       "officialUpdatedAt": null,
       "verifiedAt": "2026-08-30T05:49:41.646Z",
-      "verificationStatus": "verified",
-      "verificationMessage": "Official page fetched and flagship price parsed successfully.",
-      "lastAttemptedAt": "2026-08-30T05:49:41.646Z",
+      "verificationStatus": "stale",
+      "verificationMessage": "Official page loaded, but the flagship price row could not be parsed.",
+      "lastAttemptedAt": "2026-11-02T07:54:18.029Z",
       "priceChangedAt": "2026-08-22T00:00:00.000Z"
     },
     {
@@ -92,10 +101,13 @@
       "sourceUrl": "https://www.volcengine.com/product/ark",
       "officialUpdatedAt": null,
       "verifiedAt": "2026-08-30T05:49:41.646Z",
-      "verificationStatus": "verified",
-      "verificationMessage": "Official page fetched and flagship price parsed successfully.",
-      "lastAttemptedAt": "2026-08-30T05:49:41.646Z",
-      "priceChangedAt": "2026-08-22T00:00:00.000Z"
+      "verificationStatus": "parsed",
+      "verificationMessage": "已获取官方页面并提取价格，尚未完整核实上下文、缓存、地区和促销条件；不等同于人工核验。",
+      "lastAttemptedAt": "2026-11-02T07:54:18.029Z",
+      "priceChangedAt": "2026-08-22T00:00:00.000Z",
+      "parsedAt": "2026-11-02T07:54:18.029Z",
+      "evidenceExcerpt": "Doubao-Seed-Evolving 模型上线，高频迭代',href:'https://ark.volcengine.com/region:cn-beijing/promotion/model?agentMode=close&modelName=doubao-seed-evolving',tag:{text:'NEW',fontColor:'#FFF',background:{color:'linear-gradient(270deg, #9166FF 0%, #3387FF 100%)'}}},{title:'Doubao-Seedance-2.5 全新上线',tag:{text:'NEW',fontColor:'#FFF',background:{color:'linear-gradient(270deg, #9166FF 0%, #3387FF 100%)'}},href:'https://ark.volcengine.com/region:cn-beijing/experience/gen_video?model=doubao-seedance-2-5-260628'},{title:'Doubao-Seedream-5.0 全新上线',href:'https://console.volcengine.com/ark/region:ark+cn-beijing/model/detail?Id=doubao-seedream-5-0&Tab=model-info',tag:{text:'NEW',fontColor:'#FFF',background:{color:'linear-gradient(270deg, #9166FF 0%, #3387FF 100%)'}}},{title:'方舟 Agent Plan，首月 9.9 元起',href:' https://www.volcengine.com/activity/agentplan',tag:{background:{color:'linear-gradient(270deg, #9166FF 0%, #3387FF 100%)'},text:'NEW',fontColor:'#FFF'}},{title:'领每日单模型最高500万免费Tokens',href:'https://console.volcengine.com/ark/region:ark+cn-beijing/openManagement?LLM=%7B%7D&OpenAuthorizeModal=true&OpenTokenDrawer=false',tag:{text:'NEW',fontColor:'#FFF',background:{color:'linear-gradient(270deg, #9166FF 0%, #3387FF 100%)'}}}],height:'high',mainTitle:{text:'火山方舟',fontColor:'linear-gradient(78deg, #3B91FF -3.23%, #0D5EFF 51.11%, #C069FF 98.65%)'},subTitle:'一站式大模型服务平台',desType:'text',desItems:[],desItemsPad:[],paramsDisplay:'pc',params:[],buttons:[{type:'primary',text:'立即体验',href:'https://www.volcengine.com/experience/ark',target:'_blank',bgColor:'linear-gradient(96deg, #1664FF 0%, #7624FF 97.7%)',bgCo",
+      "scopeConfirmed": false
     }
   ]
 }

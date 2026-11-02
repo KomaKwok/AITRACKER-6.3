@@ -2,6 +2,8 @@ export type Region = "Global" | "China";
 
 export type SourceType = "Official" | "Research";
 
+export type SourceTrack = "product" | "research" | "finance";
+
 export type FetchStrategy =
   | "openai-api-changelog"
   | "openai-news"
@@ -12,9 +14,11 @@ export type FetchStrategy =
   | "doubao-product-announcements"
   | "doubao-model-announcements"
   | "arxiv-ai-papers"
-  | "huggingface-daily-papers";
+  | "huggingface-daily-papers"
+  | "huggingface-paper-search"
+  | "huggingface-dataset-hub";
 
-export type SignalCategory = "Feature" | "Model" | "Platform" | "Deprecation" | "Pricing" | "Paper";
+export type SignalCategory = "Feature" | "Model" | "Platform" | "Deprecation" | "Pricing" | "Paper" | "Benchmark" | "Dataset";
 
 export type Tag =
   | "Agent"
@@ -26,7 +30,8 @@ export type Tag =
   | "Model Release"
   | "API"
   | "Infrastructure"
-  | "Research";
+  | "Research"
+  | "Finance";
 
 export interface Signal {
   id: string;
@@ -37,12 +42,14 @@ export interface Signal {
   sourceId: string;
   sourceName: string;
   sourceType: SourceType;
+  track?: SourceTrack;
   company: string;
   product: string;
   region: Region;
   category: SignalCategory;
   publishedAt: string;
   fetchedAt: string;
+  firstSeenAt?: string;
   summary: string;
   tags: Tag[];
   firstHandScore: number;
@@ -65,6 +72,7 @@ export interface Source {
   sitemapUrl?: string;
   region: Region;
   sourceType: SourceType;
+  track?: SourceTrack;
   priority: number;
   fetchStrategy: FetchStrategy;
   minRefreshIntervalHours?: number;

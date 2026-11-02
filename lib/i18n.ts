@@ -90,7 +90,7 @@ export const dictionary = {
         "\u5b98\u65b9\u4ea7\u54c1\u9875\u3001\u535a\u5ba2\u548c release notes \u5f80\u5f80\u6700\u65e9\u66b4\u9732\u771f\u5b9e\u4ea7\u54c1\u610f\u56fe\uff1bGitHub \u53d1\u5e03\u80fd\u53cd\u6620\u5f00\u53d1\u8005\u53ef\u6267\u884c\u7684\u4ea7\u54c1\u8fdb\u5c55\uff1bHacker News \u548c Product Hunt \u66f4\u9002\u5408\u4f5c\u4e3a\u70ed\u5ea6\u4f20\u611f\u5668\uff0c\u800c\u4e0d\u662f\u4e3b\u4e8b\u5b9e\u6e90\u3002",
       scoringTitle: "\u4fe1\u53f7\u8bc4\u5206\u903b\u8f91",
       scoringBody:
-        "\u7cfb\u7edf\u91c7\u7528\u56db\u4e2a\u7ef4\u5ea6\u7684\u7efc\u5408\u8bc4\u5206\uff1a\u6765\u6e90\u76f4\u63a5\u6027\u3001\u66f4\u65b0\u5f3a\u5ea6\u3001\u65f6\u6548\u6027\u548c\u5206\u6790\u76f8\u5173\u6027\u3002\u5c55\u793a\u5c42\u7edf\u4e00\u4f7f\u7528\u7efc\u5408\u4fe1\u53f7\u5206\uff0c\u907f\u514d\u591a\u5957\u5206\u6570\u5bf9\u4f7f\u7528\u8005\u9020\u6210\u7406\u89e3\u8bef\u5dee\u3002",
+        "系统以来源直接性、更新强度、时效性和分析相关性辅助排序。主界面优先展示原始日期、来源与阅读建议，不将综合分数当作质量结论。精选按近期与公司多样性选择，并非人工评审榜单。",
       loopTitle: "\u6301\u7eed\u8ffd\u8e2a\u95ed\u73af",
       loopBody:
         "\u7edf\u4e00\u7684\u670d\u52a1\u7aef\u6d41\u6c34\u7ebf\u8d1f\u8d23\u6293\u53d6\u3001\u89e3\u6790\u3001\u5f52\u4e00\u5316\u3001\u53bb\u91cd\u3001\u6253\u6807\u7b7e\u3001\u6458\u8981\u3001\u8bc4\u5206\u4e0e\u6301\u4e45\u5316\u3002\u624b\u52a8\u5237\u65b0\u4e0e\u5b9a\u65f6\u4efb\u52a1\u5171\u7528\u540c\u4e00\u5957\u80fd\u529b\u3002",
@@ -100,7 +100,7 @@ export const dictionary = {
         "\u7528\u4e8e\u8861\u91cf\u4e00\u6761\u66f4\u65b0\u8ddd\u79bb\u5b98\u65b9\u4ea7\u54c1\u52a8\u4f5c\u6709\u591a\u8fd1\uff0c\u4e3b\u8981\u53d7\u6293\u53d6\u65b9\u5f0f\uff08release notes / changelog / RSS \u7b49\uff09\u548c\u6765\u6e90\u4f18\u5148\u7ea7\u5f71\u54cd\u3002",
       signalTitle: "\u4fe1\u53f7\u5206",
       signalBody:
-        "\u4fe1\u53f7\u5206\u662f\u5f53\u524d\u9875\u9762\u7edf\u4e00\u5bf9\u5916\u5c55\u793a\u7684\u4e3b\u5206\u6570\uff0c\u7531\u6765\u6e90\u76f4\u63a5\u6027\u3001\u66f4\u65b0\u5f3a\u5ea6\u3001\u65f6\u6548\u6027\u548c\u5206\u6790\u76f8\u5173\u6027\u56db\u4e2a\u7ef4\u5ea6\u52a0\u6743\u5f97\u51fa\u3002"
+        "综合信号分仅用于动态页的可选相关性排序，不代表事实准确率、模型性能或业务收益。论文不混合不同来源排名，价格必须结合官方计费条件理解。"
     },
     common: {
       never: "\u4ece\u672a",
@@ -208,7 +208,7 @@ export const dictionary = {
         "Official product pages, blogs, and release notes surface the earliest credible product intent. GitHub releases expose practical developer motion. HN and Product Hunt act as heat sensors rather than primary truth.",
       scoringTitle: "Signal scoring logic",
       scoringBody:
-        "Scoring now uses four dimensions: source directness, update materiality, freshness, and analytical relevance. The product surface shows a single unified signal score to avoid confusion between multiple visible ranking systems.",
+        "Source directness, update materiality, freshness and relevance support optional sorting. The main view emphasizes dates, sources and reading suggestions, not numeric quality claims. Featured updates reflect recency and company diversity rather than editorial review.",
       loopTitle: "Continuous tracking loop",
       loopBody:
         "A shared server-side pipeline handles fetch, parse, normalize, dedupe, tag, summarize, score, and durable persistence. The same refresh route supports manual refresh and cron-based runs.",
@@ -217,7 +217,7 @@ export const dictionary = {
       firstHandBody:
         "Measures how close an item is to an official product action. Release notes, changelogs, and official feeds score highest, followed by other official update surfaces.",
       signalTitle: "Signal score",
-      signalBody: "This is the primary score shown across the UI. It combines source directness, update materiality, freshness, and analytical relevance into one ranking value."
+      signalBody: "The combined score only supports optional relevance sorting; it does not measure factual accuracy, model performance or business value. Paper rankings are not combined across sources, and pricing requires checking official terms."
     },
     common: {
       never: "Never",

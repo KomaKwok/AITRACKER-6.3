@@ -10,6 +10,8 @@ import { writeRadarExports } from "@/lib/radar/export";
 import { mergeSourceHistory } from "@/lib/radar/retention";
 import { calculateFirstHandScore, calculateHeatScore, calculateSignalScore } from "@/lib/radar/scoring";
 import { Signal, Source, Tag } from "@/lib/types";
+import { createAiBudget, type AiBudget } from "@/ai-budget";
+import { dateTimestamp, sourceTrack } from "@/lib/utils";
 
 interface RefreshOptions {
   sourceIds?: string[];
@@ -123,18 +125,27 @@ async function fetchSourceItems(source: Source) {
   }
 
   const items = await adapter.fetch(source);
-  return source.sourceType === "Research" ? items.slice(0, 10) : items.filter(isProductSignal).slice(0, 16);
+  const track = sourceTrack(source);
+  if (track === "finance") return items.slice(0, 12);
+  return track === "research" ? items.slice(0, 10) : items.filter(isProductSignal).slice(0, 16);
 }
 
-async function normalizeSignal(source: Source, item: RawFetchedItem, previous?: Signal, useAi = true): Promise<Signal> {
+function contentKindFor(item: RawFetchedItem) {
+  if (item.category === "Paper") return "AI research paper";
+  if (item.category === "Benchmark") return "Finance AI benchmark or evaluation release";
+  if (item.category === "Dataset") return "Finance dataset release";
+  return "AI product update";
+}
+
+async function normalizeSignal(source: Source, item: RawFetchedItem, previous: Signal | undefined, budget: AiBudget): Promise<Signal> {
   const ai = previous && previous.rawContentSnippet === item.snippet && previous.title === item.title
     ? { summary: previous.summary, titleZh: previous.titleZh, tags: previous.tags }
-    : !useAi ? { summary: summarizeSnippet(item.title, item.snippet), tags: suggestTags(item.title, item.snippet) }
+    : budget.remaining() === 0 ? { summary: summarizeSnippet(item.title, item.snippet), tags: suggestTags(item.title, item.snippet) }
     : await enrichSignalWithAi({
     title: item.title,
     snippet: item.snippet,
-    contentKind: item.category === "Paper" ? "AI research paper" : "AI product update"
-  });
+    contentKind: contentKindFor(item)
+  }, budget);
   const tags = (item.tags?.length ? item.tags : ai.tags).slice(0, 4) as Tag[];
   const firstHandScore = calculateFirstHandScore({
     sourceType: source.sourceType,
@@ -166,12 +177,14 @@ async function normalizeSignal(source: Source, item: RawFetchedItem, previous?: 
     sourceId: source.id,
     sourceName: source.name,
     sourceType: source.sourceType,
+    track: sourceTrack(source),
     company: item.company,
     product: item.product,
     region: source.region,
     category: item.category,
     publishedAt: item.publishedAt,
     fetchedAt: new Date().toISOString(),
+    firstSeenAt: previous?.firstSeenAt ?? previous?.fetchedAt ?? new Date().toISOString(),
     summary: ai.summary,
     tags,
     firstHandScore,
@@ -193,7 +206,7 @@ async function runRefreshForSources(store: Awaited<ReturnType<typeof readStore>>
   const allSources = normalizeSources(store.sources.length ? store.sources : defaultSources);
 
   const fetched = await Promise.allSettled(sources.map((source) => withSourceTimeout(fetchSourceItems(source), source)));
-  const aiDeadline = Date.now() + 35000;
+  const budget = createAiBudget();
   for (const [sourceIndex, source] of sources.entries()) {
     try {
       const result = fetched[sourceIndex];
@@ -201,9 +214,11 @@ async function runRefreshForSources(store: Awaited<ReturnType<typeof readStore>>
       const rawItems = result.value;
       const sourceSignals: Signal[] = [];
 
-      for (const item of rawItems) {
-        const previous = nextSignals.find((signal) => signal.sourceId === source.id && signal.title === item.title && signal.url === item.url);
-        const signal = await normalizeSignal(source, item, previous, Date.now() < aiDeadline);
+      for (const rawItem of rawItems) {
+        const timestamp = Date.parse(rawItem.publishedAt);
+        const item = { ...rawItem, publishedAt: Number.isFinite(timestamp) && timestamp <= Date.now() + 86400000 ? new Date(timestamp).toISOString() : "" };
+        const previous = nextSignals.find((signal) => signal.sourceId === source.id && ((item.externalId && signal.externalId === item.externalId) || (signal.title === item.title && signal.url === item.url)));
+        const signal = await normalizeSignal(source, item, previous, budget);
         const duplicateInSource = sourceSignals.some((candidate) => isDuplicateSignal(candidate, signal));
         const duplicateInOtherSources = nextSignals.some(
           (candidate) => candidate.sourceId !== source.id && isDuplicateSignal(candidate, signal)
@@ -224,11 +239,16 @@ async function runRefreshForSources(store: Awaited<ReturnType<typeof readStore>>
       nextSignals.push(...preservedSignals, ...sourceHistory);
 
       source.lastFetchStatus = rawItems.length ? "success" : "empty";
+      const track = sourceTrack(source);
       source.lastFetchMessage = rawItems.length
-        ? source.sourceType === "Research"
+        ? track === "finance"
+          ? `Stored ${rawItems.length} finance benchmark / dataset releases from ${source.product}`
+          : track === "research"
           ? `Stored ${rawItems.length} curated papers from the latest Daily Papers batch`
           : `Stored ${rawItems.length} product updates from ${source.product}`
-        : source.sourceType === "Research"
+        : track === "finance"
+          ? "No qualifying finance releases found; kept retained finance history"
+          : track === "research"
           ? "No qualifying papers found; kept the latest successful paper batch"
           : "No qualifying product updates found; kept retained source history";
       if (rawItems.length) {
@@ -249,7 +269,7 @@ async function runRefreshForSources(store: Awaited<ReturnType<typeof readStore>>
   }
 
   const dedupedSignals = dedupeStoredSignals(nextSignals).sort(
-    (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt)
+    (a, b) => dateTimestamp(b.publishedAt) - dateTimestamp(a.publishedAt)
   );
   const newSignals = dedupedSignals.filter((signal) => !store.signals.some((old) => old.id === signal.id)).length;
   const changedSignals = dedupedSignals.filter((signal) => store.signals.some((old) =>
@@ -257,7 +277,7 @@ async function runRefreshForSources(store: Awaited<ReturnType<typeof readStore>>
   )).length;
   const successfulSources = sources.filter((source) => source.lastFetchStatus === "success").length;
   const briefIsValid = isBriefCurrent(store.brief, dedupedSignals);
-  const brief = newSignals || changedSignals ? await generateDashboardBrief(dedupedSignals)
+  const brief = newSignals || changedSignals ? await generateDashboardBrief(dedupedSignals, budget)
     : briefIsValid ? store.brief : buildFallbackBrief(dedupedSignals);
 
   const updatedStore = {

@@ -60,20 +60,41 @@ test("cold start refreshes once; simultaneous visitors share work; warm visits r
   await Promise.resolve();
   finish(); await first;
   await job.start(true);
+  await job.start(false);
   assert.equal(calls, 1);
+  assert.equal(job.status().retryAfterSeconds, 600);
   time += 600001;
   const next = job.start(true); await Promise.resolve(); finish(); await next;
   assert.equal(calls, 2);
 });
 
-test("failed refresh releases the job and allows a manual retry", async () => {
+test("six-hour cooldown survives a restart via the saved refresh time", async () => {
+  let calls = 0;
+  let time = 50_000_000;
+  const sixHours = 6 * 3600000;
+  const job = createRefreshCoordinator(async () => { calls++; return { state: "success" }; }, () => time, { cooldownMs: sixHours });
+  job.restore(new Date(time - 3600000).toISOString());
+  await job.start(true);
+  assert.equal(calls, 0);
+  assert.equal(job.status().retryAfterSeconds, 5 * 3600);
+  time += 5 * 3600000 + 1;
+  await job.start(true);
+  assert.equal(calls, 1);
+  assert.equal(job.status().retryAfterSeconds, 6 * 3600);
+});
+
+test("failed refresh releases the job and allows a retry after cooldown", async () => {
   let fail = true;
+  let time = 1000000;
   const job = createRefreshCoordinator(async () => {
     if (fail) throw new Error("test source failure");
     return { state: "success" };
-  });
+  }, () => time);
   await job.start(); assert.equal(job.status().state, "error");
   fail = false;
+  await job.start(); assert.equal(job.status().state, "error");
+  assert.equal(job.status().retryAfterSeconds, 60);
+  time += 60001;
   await job.start(); assert.equal(job.status().state, "success");
 });
 

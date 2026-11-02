@@ -1,10 +1,10 @@
 import type { DashboardBrief, Signal } from "@/lib/types";
-import { hasReliableRecency } from "@/lib/utils";
+import { hasReliableRecency, isFinanceSignal } from "@/lib/utils";
 
 export function selectBriefSignals(signals: Signal[], now = Date.now()) {
   const recent = signals.filter((signal) => {
     const age = now - Date.parse(signal.publishedAt);
-    return age >= -86400000 && age <= 30 * 86400000 && hasReliableRecency(signal.sourceId);
+    return age >= 0 && age <= 30 * 86400000 && hasReliableRecency(signal.sourceId) && !isFinanceSignal(signal);
   }).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || b.signalScore - a.signalScore);
   const selected: Signal[] = [];
   const counts = new Map<string, number>();

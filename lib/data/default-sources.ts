@@ -130,5 +130,46 @@ export const defaultSources: Source[] = [
     fetchStrategy: "huggingface-daily-papers",
     active: true,
     lastFetchedAt: null
+  },
+  {
+    id: "hf-finance-papers",
+    name: "Finance Benchmarks & Datasets (Papers)",
+    company: "Research Community",
+    product: "Finance Benchmarks",
+    url: "https://huggingface.co/papers?q=financial%20benchmark",
+    feedUrls: [
+      "https://huggingface.co/api/papers/search?q=financial%20benchmark",
+      "https://huggingface.co/api/papers/search?q=finance%20dataset",
+      "https://huggingface.co/api/papers/search?q=financial%20LLM%20evaluation",
+      "https://huggingface.co/api/papers/search?q=financial%20reasoning%20benchmark"
+    ],
+    region: "Global",
+    sourceType: "Research",
+    track: "finance",
+    priority: 8,
+    fetchStrategy: "huggingface-paper-search",
+    minRefreshIntervalHours: 12,
+    active: true,
+    lastFetchedAt: null
+  },
+  {
+    id: "hf-finance-datasets",
+    name: "Finance Datasets (Hugging Face Hub)",
+    company: "Hugging Face Hub",
+    product: "Finance Datasets",
+    url: "https://huggingface.co/datasets?search=financ&sort=likes",
+    feedUrls: [
+      "https://huggingface.co/api/datasets?search=financ&sort=likes&direction=-1&limit=100&full=true",
+      "https://huggingface.co/api/datasets?search=financ&sort=downloads&direction=-1&limit=100&full=true",
+      "https://huggingface.co/api/datasets?search=financ&sort=trendingScore&direction=-1&limit=50&full=true"
+    ],
+    region: "Global",
+    sourceType: "Research",
+    track: "finance",
+    priority: 7,
+    fetchStrategy: "huggingface-dataset-hub",
+    minRefreshIntervalHours: 12,
+    active: true,
+    lastFetchedAt: null
   }
 ];

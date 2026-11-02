@@ -1,20 +1,43 @@
-import { formatDistanceToNowStrict, isAfter, parseISO, subDays } from "date-fns";
+import { formatDistanceToNowStrict, parseISO } from "date-fns";
 import { enUS, zhCN } from "date-fns/locale";
 import { Locale } from "@/lib/i18n";
+import type { SourceTrack } from "@/lib/types";
 
 const unreliableRecencySourceIds = new Set([
   "doubao-product-announcements",
   "doubao-model-announcements"
 ]);
 
+export const FINANCE_SOURCE_IDS = new Set(["hf-finance-papers", "hf-finance-datasets"]);
+
+export function sourceTrack(source: { track?: SourceTrack; sourceType: string; id?: string }): SourceTrack {
+  if (source.track) return source.track;
+  if (source.id && FINANCE_SOURCE_IDS.has(source.id)) return "finance";
+  return source.sourceType === "Research" ? "research" : "product";
+}
+
+export function signalTrack(signal: { track?: SourceTrack; sourceId: string; category: string }): SourceTrack {
+  if (signal.track) return signal.track;
+  if (FINANCE_SOURCE_IDS.has(signal.sourceId) || signal.category === "Benchmark" || signal.category === "Dataset") return "finance";
+  return signal.category === "Paper" ? "research" : "product";
+}
+
+export function isFinanceSignal(signal: { track?: SourceTrack; sourceId: string; category: string }) {
+  return signalTrack(signal) === "finance";
+}
+
 export function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
+export function dateTimestamp(value: string | null | undefined) {
+  const timestamp = value ? Date.parse(value) : NaN;
+  return Number.isFinite(timestamp) ? timestamp : 0;
+}
+
 export function formatRelativeDate(value: string | null, locale: Locale = "en") {
-  if (!value) {
-    return locale === "zh" ? "\u4ece\u672a" : "Never";
-  }
+  if (value === null) return locale === "zh" ? "从未" : "Never";
+  if (!value || !Number.isFinite(Date.parse(value))) return locale === "zh" ? "日期未知" : "Date unknown";
 
   return formatDistanceToNowStrict(parseISO(value), {
     addSuffix: true,
@@ -36,7 +59,9 @@ export function formatDashboardTime(value: string | null, locale: Locale = "en")
 }
 
 export function withinDays(date: string, days: number) {
-  return isAfter(parseISO(date), subDays(new Date(), days));
+  const timestamp = date ? Date.parse(date) : NaN;
+  const age = Date.now() - timestamp;
+  return Number.isFinite(timestamp) && age >= 0 && age <= days * 86400000;
 }
 
 export function hasReliableRecency(sourceId: string) {

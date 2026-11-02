@@ -1,8 +1,9 @@
 import { CheckCircle2, Clock3, ExternalLink, ShieldAlert } from "lucide-react";
 import { PriceSnapshotEntry } from "@/lib/data/pricing-snapshot";
+import { pricingState } from "@/pricing-validation";
 
 function formatDateTime(value: string | null | undefined, locale: "zh" | "en") {
-  if (!value) return locale === "zh" ? "暂无" : "Not available";
+  if (!value || !Number.isFinite(Date.parse(value))) return locale === "zh" ? "暂无" : "Not available";
   return new Date(value).toLocaleString(locale === "zh" ? "zh-CN" : "en-US", {
     year: "numeric",
     month: "2-digit",
@@ -23,7 +24,8 @@ const brandStyles: Record<string, string> = {
 };
 
 export function PriceBoard({ entries, locale }: { entries: PriceSnapshotEntry[]; locale: "zh" | "en" }) {
-  const verifiedCount = entries.filter((entry) => entry.verificationStatus !== "stale").length;
+  const now = Date.now();
+  const verifiedCount = entries.filter((entry) => pricingState(entry, now) === "verified").length;
   const latestAttempt = entries
     .map((entry) => entry.lastAttemptedAt ?? entry.verifiedAt)
     .sort((a, b) => +new Date(b) - +new Date(a))[0];
@@ -32,14 +34,16 @@ export function PriceBoard({ entries, locale }: { entries: PriceSnapshotEntry[];
       ? {
           eyebrow: "Pricing Radar",
           title: "旗舰模型价格雷达",
-          description: "每家公司只保留一个当前旗舰细分模型；不跨人民币与美元做误导性的高低排名。",
-          checked: "本轮检查",
-          coverage: "成功核验",
-          input: "标准输入价",
-          output: "标准输出价",
-          verified: "本轮已核验",
-          stale: "使用上次数据",
-          successAt: "最近成功核验",
+          description: "每家公司保留一个追踪型号，不保证已覆盖最新旗舰。自动解析不等于口径核验；不跨币种排名，请以官方适用条件为准。",
+          checked: "最近检查",
+          coverage: "口径已核验",
+          input: "提取输入价（参考）",
+          output: "提取输出价（参考）",
+          verified: "口径已核验",
+          stale: "历史数据 · 待更新",
+          parsed: "已解析 · 口径待核验",
+          unverified: "历史快照 · 未核验",
+          successAt: "数据提取 / 快照时间",
           sourceAt: "官网文档日期",
           changedAt: "最近模型/价格变化",
           official: "查看官方页"
@@ -47,14 +51,16 @@ export function PriceBoard({ entries, locale }: { entries: PriceSnapshotEntry[];
       : {
           eyebrow: "Pricing Radar",
           title: "Flagship Model Pricing",
-          description: "One current flagship variant per provider; USD and CNY prices are not ranked against each other.",
-          checked: "Current check",
-          coverage: "Verified",
-          input: "Standard input",
-          output: "Standard output",
-          verified: "Verified this round",
-          stale: "Using last value",
-          successAt: "Last successful check",
+          description: "One tracked model per provider, not guaranteed to be the latest flagship. Parsed prices are not verified billing conditions. Check official terms; no cross-currency ranking.",
+          checked: "Last check",
+          coverage: "Conditions verified",
+          input: "Extracted input (reference)",
+          output: "Extracted output (reference)",
+          verified: "Conditions verified",
+          stale: "Historical · needs update",
+          parsed: "Parsed · verify conditions",
+          unverified: "Unverified snapshot",
+          successAt: "Extraction / snapshot date",
           sourceAt: "Official document date",
           changedAt: "Last model/price change",
           official: "Official source"
@@ -80,9 +86,10 @@ export function PriceBoard({ entries, locale }: { entries: PriceSnapshotEntry[];
         </div>
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
+      <div className="mt-6 grid gap-4 lg:grid-cols-3">
         {entries.map((entry) => {
-          const isStale = entry.verificationStatus === "stale";
+          const state = pricingState(entry, now);
+          const isVerified = state === "verified";
           const brandStyle = brandStyles[entry.company] ?? "from-slate-800 to-slate-700";
 
           return (
@@ -110,9 +117,9 @@ export function PriceBoard({ entries, locale }: { entries: PriceSnapshotEntry[];
                 </div>
 
                 <div className="mt-4 flex items-center justify-between gap-3">
-                  <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${isStale ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"}`}>
-                    {isStale ? <ShieldAlert className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
-                    {isStale ? copy.stale : copy.verified}
+                  <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${isVerified ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
+                    {isVerified ? <CheckCircle2 className="h-3.5 w-3.5" /> : <ShieldAlert className="h-3.5 w-3.5" />}
+                    {copy[state]}
                   </span>
                   <a href={entry.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-ink">
                     {copy.official}
@@ -123,7 +130,7 @@ export function PriceBoard({ entries, locale }: { entries: PriceSnapshotEntry[];
                 <div className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5" />{copy.successAt}</span>
-                    <span className="font-medium text-slate-700">{formatDateTime(entry.verifiedAt, locale)}</span>
+                    <span className="font-medium text-slate-700">{formatDateTime(entry.parsedAt ?? entry.verifiedAt, locale)}</span>
                   </div>
                   {entry.officialUpdatedAt ? (
                     <div className="flex items-center justify-between gap-3"><span>{copy.sourceAt}</span><span>{formatDateTime(entry.officialUpdatedAt, locale)}</span></div>
@@ -133,6 +140,14 @@ export function PriceBoard({ entries, locale }: { entries: PriceSnapshotEntry[];
                   ) : null}
                 </div>
                 <p className="mt-3 text-xs leading-5 text-slate-500">{entry.note}</p>
+                <details className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+                  <summary className="cursor-pointer font-semibold text-slate-700">{locale === "zh" ? "查看证据与核验说明" : "Evidence and verification"}</summary>
+                  <p className="mt-2 leading-5">{state === "stale" || state === "unverified"
+                    ? locale === "zh" ? "当前展示历史参考值，尚无有效的近期口径核验。请打开官方页面确认。" : "Historical reference only. No valid recent verification; check the official page."
+                    : entry.verificationMessage}</p>
+                  <p className="mt-2 leading-5">{locale === "zh" ? "需确认：币种、每百万 token 单位、缓存命中、上下文档位、地域、批量与促销条件。" : "Verify currency, token unit, cache, context tier, region, batch and promotional conditions."}</p>
+                  {entry.evidenceExcerpt && <blockquote className="mt-3 max-h-40 overflow-auto break-words border-l-2 border-slate-300 pl-3 leading-5">{entry.evidenceExcerpt}</blockquote>}
+                </details>
               </div>
             </article>
           );

@@ -4,8 +4,10 @@ import { format } from "date-fns";
 import { zhCN } from "date-fns/locale";
 import { getDataDirectory } from "@/lib/data/persisted-json";
 import { RadarStore, Signal } from "@/lib/types";
+import { dateTimestamp } from "@/lib/utils";
 
 function formatDate(value: string) {
+  if (!value || !Number.isFinite(Date.parse(value))) return "日期未知";
   return format(new Date(value), "yyyy-MM-dd HH:mm", { locale: zhCN });
 }
 
@@ -24,7 +26,7 @@ function buildSignalLine(signal: Signal) {
 }
 
 function buildMarkdown(store: RadarStore) {
-  const signals = [...store.signals].sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
+  const signals = [...store.signals].sort((a, b) => dateTimestamp(b.publishedAt) - dateTimestamp(a.publishedAt));
   const groupedByCompany = new Map<string, Signal[]>();
 
   for (const signal of signals) {

@@ -1,4 +1,4 @@
-import { Source, Tag } from "@/lib/types";
+import { SignalCategory, Source, Tag } from "@/lib/types";
 
 export interface RawFetchedItem {
   title: string;
@@ -9,7 +9,7 @@ export interface RawFetchedItem {
   product: string;
   publishedAt: string;
   snippet: string;
-  category: "Feature" | "Model" | "Platform" | "Deprecation" | "Pricing" | "Paper";
+  category: SignalCategory;
   tags?: Tag[];
   sourceRank?: number;
   status?: "released" | "developing";
@@ -147,7 +147,8 @@ export function tryParseDateGuess(text: string) {
 }
 
 export function parseDateGuess(text: string) {
-  return tryParseDateGuess(text) ?? new Date().toISOString();
+  const parsed = tryParseDateGuess(text);
+  return parsed && Date.parse(parsed) <= Date.now() + 86400000 ? parsed : "";
 }
 
 export function cleanBulletText(value: string) {
@@ -197,6 +198,7 @@ export function inferTags(title: string, snippet: string, extras: Tag[] = []) {
   if (/\bapi|endpoint|responses|chat completions|openai compatible\b/i.test(haystack)) tags.add("API");
   if (/\bteam|enterprise|admin|analytics|compliance|governance\b/i.test(haystack)) tags.add("Enterprise");
   if (/\blatency|cache|runtime|infra|infrastructure\b/i.test(haystack)) tags.add("Infrastructure");
+  if (/\bfinanc|fintech|trading|stock|equity|bank|credit|insurance|accounting|audit|earnings|sec filing|10-k|edgar|portfolio|quant\b|金融|财务|证券|股票|银行|保险|财报/i.test(haystack)) tags.add("Finance");
 
   return [...tags].slice(0, 4);
 }

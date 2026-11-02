@@ -11,6 +11,7 @@
 - 豆包 / 火山方舟: `产品更新公告` + `模型发布公告`
 - AI 论文: `Hugging Face Daily Papers` 最近一期社区热度 Top 10
 - arXiv: `cs.AI`、`cs.LG`、`cs.CL` 最新论文，并支持重点论文 ID 补充
+- 金融数据与 Benchmark: Hugging Face 论文检索（financial benchmark / finance dataset / financial LLM evaluation / financial reasoning benchmark）+ Hugging Face 数据集 Hub（按 likes / downloads / trending 排序），独立 `/finance` 页面与首页“金融数据与 Benchmark 发布”一行
 - 旗舰价格: OpenAI、Anthropic、腾讯混元、DeepSeek、MiniMax、豆包各保留一个官方旗舰细分模型
 
 ## 这一版解决了什么
@@ -23,6 +24,8 @@
 - 每次刷新并行核验六家官方价格页，解析失败时保留最近一次成功价格并显示失败状态
 - MiniMax 改抓官方静态计价文档；豆包会从火山方舟产品页自动发现当前前端价格包，避免动态页面导致长期解析失败
 - 根据近期真实信号生成首页 AI Brief；无 API Key 时使用本地事实摘要回退
+- 新增 `finance` 轨道：Signal / Source 带 `track` 字段，分类新增 `Benchmark` / `Dataset`，标签新增 `Finance`；金融轨道每 12 小时刷新一次，保留 180 天滚动历史（每源最多 60 条），不参与首页 AI Brief 与“值得关注”排序
+- 金融论文线只保留同时命中金融词与数据集/基准词、180 天内发布的论文，标题含 benchmark / leaderboard / evaluation 归为评测基准；数据集线过滤营销模板与空仓库，要求 3+ likes、300+ 下载，或带任务标签、完整描述且 100+ 下载
 
 ## 项目结构
 
@@ -53,6 +56,12 @@ npm run fetch
 
 ```bash
 npm run fetch -- --source=huggingface-daily-papers
+```
+
+只刷新金融数据 / Benchmark 源：
+
+```bash
+npm run fetch -- --source=hf-finance-papers --source=hf-finance-datasets
 ```
 
 启动后访问 [http://localhost:3000](http://localhost:3000)。
@@ -97,13 +106,22 @@ CRON_SECRET=your-secret
 
 `latest-links-zh.md` 已经改成按公司聚合，方便继续喂给别的模型做深度分析。
 
+### Vercel 部署
+
+- 导入 GitHub 仓库即可，框架自动识别为 Next.js，无需改 Build / Start 命令
+- 在项目 Storage 中连接一个 Private Blob，Vercel 会自动注入 `BLOB_READ_WRITE_TOKEN`；不接则刷新结果无法持久保存
+- Environment Variables 至少配置 `CRON_SECRET`（Vercel 定时任务会自动带上 `Authorization: Bearer <CRON_SECRET>`），可选 `DEEPSEEK_API_KEY`
+- 刷新机制为双通道：`vercel.json` 中的定时任务每天 UTC 0:00（北京时间 8:00）抓取一次（Hobby 方案定时任务每天最多一次）；另外页面访问时若距上次成功刷新超过 6 小时（`REFRESH_COOLDOWN_MINUTES`），会在后台自动补一次刷新
+- 绑定自定义域名：项目 Settings > Domains 添加域名，按提示在域名服务商处添加 DNS 记录，HTTPS 证书由 Vercel 自动签发
+
 ### Render 部署
 
 - Build Command: `npm ci && npm run build`
 - Start Command: `npm start`
 - 应用会显式监听 Render 提供的 `PORT` 和 `0.0.0.0`
 - 免费方案无需增购服务：冷启动首次访问自动抓取；页面显示进度，完成后自动加载结果，无需再手动刷新。启动脚本不再额外启动独立抓取进程，避免两个进程同时改写数据
-- 同一实例的自动检查间隔为 10 分钟；首次访问与返回浏览器标签页会触发检查，不靠定时保活。手动“更新资讯”仍可触发抓取（各来源自身频率限制继续生效）
+- 自动检查间隔默认 6 小时（`REFRESH_COOLDOWN_MINUTES=360`），以持久化数据中最后一次成功刷新时间为准，实例重启后不会提前重复抓取；6 小时后的首次访问会在后台抓取并自动更新页面。手动“更新资讯”同样受该间隔限制
+- 仓库根目录提供 `render.yaml`，可在 Render 选择 New > Blueprint 一键创建服务、1GB 持久盘和环境变量（需付费 Starter 方案才能挂盘）
 - 新增、内容变化、无新增、部分失败会分别提示；失败时展示历史数据并说明状态，不把失败标成最新成功。首页事实摘要附原文链接，不为每次刷新强行生成新事件
 - 免费实例休眠期间不能后台持续抓取，也不能持久保存本地更新。下次唤醒重新抓取可恢复当前资讯，但不能恢复已从来源移除的历史记录；平台冷启动等待仍然存在。参见 [Render 免费服务说明](https://render.com/docs/free)
 - `GET /api/refresh` 查询任务状态；`POST /api/refresh` 启动任务并返回 202，客户端按实际状态等待完成。`POST /api/refresh?mode=auto` 使用自动检查冷却时间

@@ -1,5 +1,5 @@
 import { Signal } from "@/lib/types";
-import { hasReliableRecency } from "@/lib/utils";
+import { hasReliableRecency, dateTimestamp, isFinanceSignal } from "@/lib/utils";
 
 export const DASHBOARD_NEWS_TARGET = 6;
 export const DASHBOARD_PAPER_TARGET = 10;
@@ -29,7 +29,7 @@ function ageInDays(signal: Signal, now: Date) {
 
 function withinWindow(signal: Signal, days: number, now: Date) {
   const age = ageInDays(signal, now);
-  return age >= -1 && age <= days;
+  return age >= 0 && age <= days;
 }
 
 function selectDiverseSignals(signals: Signal[], limit: number, maxPerSource: number) {
@@ -55,10 +55,10 @@ function selectDiverseSignals(signals: Signal[], limit: number, maxPerSource: nu
 
 export function selectDashboardSections(signals: Signal[], now = new Date()) {
   const productSignals = signals.filter(
-    (signal) => signal.category !== "Paper" && hasReliableRecency(signal.sourceId)
+    (signal) => signal.category !== "Paper" && !isFinanceSignal(signal) && hasReliableRecency(signal.sourceId)
   );
   const newestFirst = [...productSignals].sort(
-    (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt)
+    (a, b) => dateTimestamp(b.publishedAt) - dateTimestamp(a.publishedAt)
   );
 
   const recentCandidates = uniqueSignals([
@@ -69,7 +69,7 @@ export function selectDashboardSections(signals: Signal[], now = new Date()) {
 
   const priorityScore = (signal: Signal) => signal.signalScore;
   const byPriority = (a: Signal, b: Signal) =>
-    +new Date(b.publishedAt) - +new Date(a.publishedAt) || priorityScore(b) - priorityScore(a);
+    dateTimestamp(b.publishedAt) - dateTimestamp(a.publishedAt) || priorityScore(b) - priorityScore(a);
   const radarCandidates = uniqueSignals([
     ...productSignals.filter((signal) => withinWindow(signal, RADAR_PRIMARY_DAYS, now)).sort(byPriority),
     ...productSignals.filter((signal) => withinWindow(signal, RADAR_BACKFILL_DAYS, now)).sort(byPriority)
@@ -81,7 +81,7 @@ export function selectDashboardSections(signals: Signal[], now = new Date()) {
       .filter((signal) => signal.category === "Paper")
       .sort(
         (a, b) =>
-          (a.sourceRank ?? 99) - (b.sourceRank ?? 99) || +new Date(b.publishedAt) - +new Date(a.publishedAt)
+          (a.sourceRank ?? 99) - (b.sourceRank ?? 99) || dateTimestamp(b.publishedAt) - dateTimestamp(a.publishedAt)
       )
   )
     .slice(0, DASHBOARD_PAPER_TARGET);

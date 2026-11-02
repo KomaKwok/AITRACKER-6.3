@@ -21,10 +21,13 @@ export interface PriceSnapshotEntry {
   officialUpdatedAt: string | null;
   verifiedAt: string;
   lastAttemptedAt?: string;
-  verificationStatus?: "verified" | "stale";
+  verificationStatus?: "verified" | "parsed" | "stale" | "unverified";
   verificationMessage?: string;
   priceChangedAt?: string;
   dateEvidence?: PriceDateEvidence;
+  evidenceExcerpt?: string;
+  parsedAt?: string;
+  scopeConfirmed?: boolean;
 }
 
 export const pricingSnapshot: PriceSnapshotEntry[] = [
@@ -113,3 +116,9 @@ export const pricingSnapshot: PriceSnapshotEntry[] = [
     verificationMessage: "Verified against the official Doubao product pricing page."
   }
 ];
+
+for (const entry of pricingSnapshot) {
+  entry.verificationStatus = "unverified";
+  entry.scopeConfirmed = false;
+  entry.verificationMessage = "内置历史快照，未在本次运行中核验。请以官方价格和适用条件为准。";
+}

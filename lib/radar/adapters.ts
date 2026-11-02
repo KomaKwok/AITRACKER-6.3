@@ -6,6 +6,7 @@ import { doubaoModelAdapter, doubaoProductAdapter } from "@/lib/radar/sources/do
 import { minimaxAdapter } from "@/lib/radar/sources/minimax";
 import { openAiAdapter, openAiNewsAdapter } from "@/lib/radar/sources/openai";
 import { huggingFaceDailyPapersAdapter } from "@/lib/radar/sources/huggingface";
+import { financeDatasetsAdapter, financePapersAdapter } from "@/lib/radar/sources/finance";
 
 const adapters: SourceAdapter[] = [
   openAiAdapter,
@@ -17,7 +18,9 @@ const adapters: SourceAdapter[] = [
   doubaoProductAdapter,
   doubaoModelAdapter,
   arxivAiPapersAdapter,
-  huggingFaceDailyPapersAdapter
+  huggingFaceDailyPapersAdapter,
+  financePapersAdapter,
+  financeDatasetsAdapter
 ];
 
 export const adapterRegistry = new Map(adapters.map((adapter) => [adapter.sourceId, adapter]));

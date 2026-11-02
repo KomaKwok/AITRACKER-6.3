@@ -3,6 +3,7 @@ import { defaultSources } from "@/lib/data/default-sources";
 import { buildFallbackBrief, isBriefCurrent } from "@/lib/radar/brief";
 import { buildSeedStore } from "@/lib/radar/seed";
 import { Signal, Source } from "@/lib/types";
+import { dateTimestamp, withinDays } from "@/lib/utils";
 
 function normalizeStoreSources(store: Awaited<ReturnType<typeof readStore>>) {
   const defaultSourceIds = new Set(defaultSources.map((source) => source.id));
@@ -33,8 +34,8 @@ export async function getAllSources() {
 export async function getDashboardData() {
   const store = await ensureSeededStore();
   const now = Date.now();
-  const signals24h = store.signals.filter((signal) => now - +new Date(signal.publishedAt) <= 24 * 60 * 60 * 1000);
-  const signals7d = store.signals.filter((signal) => now - +new Date(signal.publishedAt) <= 7 * 24 * 60 * 60 * 1000);
+  const signals24h = store.signals.filter((signal) => withinDays(signal.publishedAt, 1));
+  const signals7d = store.signals.filter((signal) => withinDays(signal.publishedAt, 7));
 
   return {
     sources: store.sources,
@@ -74,14 +75,14 @@ export function filterSignals(
     const hours =
       filters.timeRange === "24h" ? 24 : filters.timeRange === "7d" ? 24 * 7 : filters.timeRange === "30d" ? 24 * 30 : null;
     if (hours) {
-      next = next.filter((signal) => Date.now() - +new Date(signal.publishedAt) <= hours * 60 * 60 * 1000);
+      next = next.filter((signal) => withinDays(signal.publishedAt, hours / 24));
     }
   }
 
   next.sort((a, b) =>
     filters.sort === "score"
-      ? b.signalScore - a.signalScore || +new Date(b.publishedAt) - +new Date(a.publishedAt)
-      : +new Date(b.publishedAt) - +new Date(a.publishedAt)
+      ? b.signalScore - a.signalScore || dateTimestamp(b.publishedAt) - dateTimestamp(a.publishedAt)
+      : dateTimestamp(b.publishedAt) - dateTimestamp(a.publishedAt)
   );
 
   return next;

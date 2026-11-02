@@ -11,27 +11,33 @@ export function useFeedRefresh() {
   return context;
 }
 
+function isRefreshStatus(value: unknown): value is RefreshStatus {
+  if (!value || typeof value !== "object" || !("state" in value)) return false;
+  return ["idle", "running", "success", "partial", "error"].includes(String(value.state));
+}
+
 export function RefreshController({ children, locale }: { children: React.ReactNode; locale: "zh" | "en" }) {
   const router = useRouter();
-  const [ready, setReady] = useState(false);
   const [running, setRunning] = useState(false);
   const [pending, startTransition] = useTransition();
   const [result, setResult] = useState<RefreshStatus | null>(null);
   const active = useRef<AbortController | null>(null);
+  const nextAutomaticCheck = useRef(0);
   const zh = locale === "zh";
 
   const refresh = useCallback(async (automatic = false) => {
-    if (active.current) return;
+    if (active.current || (automatic && Date.now() < nextAutomaticCheck.current)) return;
     const controller = new AbortController();
     active.current = controller;
     setRunning(true);
-    setResult(null);
     const request = async (method: "GET" | "POST") => {
       const response = await fetch(`/api/refresh${automatic ? "?mode=auto" : ""}`, {
         method, cache: "no-store", signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)])
       });
       if (!response.ok) throw new Error("Refresh request failed");
-      return await response.json() as RefreshStatus;
+      const payload: unknown = await response.json();
+      if (!isRefreshStatus(payload)) throw new Error("Invalid refresh status");
+      return payload;
     };
     try {
       let status = await request("POST");
@@ -40,17 +46,20 @@ export function RefreshController({ children, locale }: { children: React.ReactN
         if (Date.now() > deadline) throw new Error("Refresh is taking too long");
         await new Promise<void>((resolve, reject) => {
           const abort = () => { clearTimeout(timer); reject(new Error("Aborted")); };
-          const timer = setTimeout(() => { controller.signal.removeEventListener("abort", abort); resolve(); }, 2000);
+          const timer = setTimeout(() => { controller.signal.removeEventListener("abort", abort); resolve(); }, 3000);
           controller.signal.addEventListener("abort", abort, { once: true });
+          if (controller.signal.aborted) abort();
         });
         status = await request("GET");
       }
+      if (controller.signal.aborted) return;
+      nextAutomaticCheck.current = Date.now() + Math.max(60, status.retryAfterSeconds ?? 600) * 1000;
       setResult(status);
-      startTransition(() => { router.refresh(); setReady(true); });
+      if (!status.reused) startTransition(() => router.refresh());
     } catch {
       if (!controller.signal.aborted) {
+        nextAutomaticCheck.current = Date.now() + 60000;
         setResult({ state: "error" });
-        startTransition(() => { router.refresh(); setReady(true); });
       }
     } finally {
       if (active.current === controller) active.current = null;
@@ -73,19 +82,23 @@ export function RefreshController({ children, locale }: { children: React.ReactN
 
   const busy = running || pending;
   const report = result?.report;
-  const message = busy || !ready
-    ? zh ? "正在检查并更新来源，完成后会自动显示，请稍候…" : "Checking sources. Results will appear automatically…"
-    : result?.state === "error"
-      ? zh ? "本次未能取得最新资讯，以下为历史数据或初始快照；请查看日期，可点击更新资讯重试。" : "Latest updates unavailable. Showing historical data or the bundled snapshot; check dates and retry."
-      : `${zh ? `本轮新增 ${report?.newSignals ?? 0} 条，内容变化 ${report?.changedSignals ?? 0} 条。` : `${report?.newSignals ?? 0} new items, ${report?.changedSignals ?? 0} changed items.`}${result?.state === "partial" ? zh ? " 部分来源未返回内容或价格核验失败，相关数据保留上次结果。" : " Some sources or pricing checks failed or returned no items; previous results were retained." : ""}${!report?.newSignals && !report?.changedSignals ? zh ? " 暂无新内容。" : " No new content." : ""}`;
+  let message = zh ? "已展示保存的数据，请留意各条目的原始日期。" : "Showing saved data. Check each item's source date.";
+  if (busy) message = zh ? "正在后台检查更新，你可以继续阅读；完成后自动更新内容。" : "Checking in the background. Keep reading while the feed updates.";
+  else if (result?.state === "error") message = zh ? "本次未能获取最新资讯，已保留现有内容；稍后可重试。" : "Latest updates unavailable. Saved content remains available; retry shortly.";
+  else if (result?.reused) {
+    const minutes = Math.ceil((result.retryAfterSeconds ?? 0) / 60);
+    const wait = minutes >= 60 ? `${Math.floor(minutes / 60)} 小时${minutes % 60 ? ` ${minutes % 60} 分钟` : ""}` : `${minutes} 分钟`;
+    const checkedAt = result.completedAt ? new Date(result.completedAt).toLocaleString("zh-CN", { hour12: false }) : "";
+    message = zh
+      ? `资讯已是最近一次更新${checkedAt ? `（${checkedAt}）` : ""}的结果，约 ${wait}后访问会自动检查新资讯。`
+      : "Showing the latest refresh. The next automatic check runs after the cooldown.";
+  }
+  else if (report) message = zh
+    ? `本轮新增 ${report.newSignals} 条，内容变化 ${report.changedSignals} 条。${result?.state === "partial" ? " 部分来源或价格口径尚未核实，请查看对应状态。" : ""}`
+    : `${report.newSignals} new items, ${report.changedSignals} changed items.${result?.state === "partial" ? " Some sources or pricing conditions need verification." : ""}`;
 
-  return <RefreshContext.Provider value={{ busy, ready: ready && !pending, refresh: () => void refresh() }}>
+  return <RefreshContext.Provider value={{ busy, ready: true, refresh: () => void refresh() }}>
     <div role="status" aria-live="polite" className="mx-auto mb-4 max-w-7xl rounded-2xl border border-slate-200 bg-white/80 px-5 py-3 text-sm text-slate-600">{message}</div>
     {children}
   </RefreshContext.Provider>;
-}
-
-export function FreshDataGate({ children }: { children: React.ReactNode }) {
-  const { ready } = useFeedRefresh();
-  return ready ? children : <div aria-busy="true" className="panel min-h-48 animate-pulse bg-slate-100" />;
 }

@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: ai-radar
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/refresh
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TZ
+        value: Asia/Shanghai
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: REFRESH_COOLDOWN_MINUTES
+        value: "360"
+      - key: RADAR_DATA_DIR
+        value: /opt/render/project/src/data
+      - key: AI_MAX_CALLS_PER_REFRESH
+        value: "8"
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DEEPSEEK_MODEL
+        value: deepseek-chat
+      - key: DEEPSEEK_BASE_URL
+        value: https://api.deepseek.com
+      - key: CRON_SECRET
+        generateValue: true
+    disk:
+      name: radar-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

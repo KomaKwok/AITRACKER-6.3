@@ -1,6 +1,7 @@
 import { fetchFirstAvailableText, fetchText, stripHtml, tryParseDateGuess } from "@/lib/radar/adapter-utils";
 import { PriceSnapshotEntry, pricingSnapshot } from "@/lib/data/pricing-snapshot";
 import { readPersistedJson, writePersistedJson } from "@/lib/data/persisted-json";
+import { parseLabeledPriceTable } from "@/pricing-validation";
 
 interface ParsedPrice {
   product: string;
@@ -8,6 +9,7 @@ interface ParsedPrice {
   secondaryPrice: string;
   officialUpdatedAt?: string | null;
   note: string;
+  evidenceExcerpt?: string;
 }
 
 interface PricingDefinition {
@@ -15,20 +17,6 @@ interface PricingDefinition {
   sourceUrl: string;
   load?: () => Promise<string>;
   parse: (html: string) => ParsedPrice | null;
-}
-
-function money(value: string) {
-  return value.replace(/,/g, "").match(/\d+(?:\.\d+)?/)?.[0] ?? null;
-}
-
-function htmlRows(html: string) {
-  return [...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)]
-    .map((row) =>
-      [...row[1].matchAll(/<(?:th|td)\b[^>]*>([\s\S]*?)<\/(?:th|td)>/gi)]
-        .map((cell) => stripHtml(cell[1]))
-        .filter(Boolean)
-    )
-    .filter((row) => row.length > 1);
 }
 
 function normalizedText(html: string) {
@@ -72,62 +60,13 @@ function parseOpenAi(html: string): ParsedPrice | null {
 }
 
 function parseAnthropic(html: string): ParsedPrice | null {
-  const rows = htmlRows(html)
-    .filter((row) => /^Claude Opus\s+\d+(?:\.\d+)?$/i.test(row[0]))
-    .sort((a, b) => versionScore(b[0]) - versionScore(a[0]) || b.length - a.length);
-
-  for (const row of rows) {
-    const values = row.slice(1).map(money).filter((value): value is string => Boolean(value));
-    if (values.length >= 2) {
-      return {
-        product: row[0].replace(/\s*\(.+?\)\s*/g, "").trim(),
-        headlinePrice: `$${values[0]} / 1M input`,
-        secondaryPrice: `$${values.at(-1)} / 1M output`,
-        note: "Official Claude API base input and output token rates."
-      };
-    }
-  }
-
-  const text = normalizedText(html);
-  const match = text.match(/(Claude Opus\s+\d+(?:\.\d+)?)[\s\S]{0,500}?\$([\d.]+)\s*\/\s*MTok[\s\S]{0,500}?\$([\d.]+)\s*\/\s*MTok/i);
-  return match
-    ? {
-        product: match[1],
-        headlinePrice: `$${match[2]} / 1M input`,
-        secondaryPrice: `$${match[3]} / 1M output`,
-        note: "Official Claude API base input and output token rates."
-      }
-    : null;
+  const parsed = parseLabeledPriceTable(html, /^Claude Opus\s+\d+(?:\.\d+)?$/i, "USD");
+  return parsed ? { ...parsed, note: "按明确输入/输出表头提取；上下文、缓存及其他适用条件需核对官方文档。" } : null;
 }
 
 function parseTencent(html: string): ParsedPrice | null {
-  const rows = htmlRows(html)
-    .filter((row) => /^Hy\d+\b/i.test(row[0]) && !/preview|role|vision|image|mt/i.test(row[0]))
-    .sort((a, b) => versionScore(b[0]) - versionScore(a[0]));
-  const row = rows[0];
-  const values = row?.slice(1).map(money).filter((value): value is string => Boolean(value)) ?? [];
-  const text = normalizedText(html);
-
-  if (row && values.length >= 2) {
-    return {
-      product: row[0],
-      headlinePrice: `¥${values.at(-3) ?? values[0]} / 1M input`,
-      secondaryPrice: `¥${values.at(-2) ?? values[1]} / 1M output`,
-      officialUpdatedAt: parseOfficialUpdatedAt(text),
-      note: "Tencent TokenHub flagship text model, online inference in Guangzhou."
-    };
-  }
-
-  const match = text.match(/\b(Hy\d+)\b[\s\S]{0,180}?([\d.]+)\s*[|\s]+([\d.]+)\s*[|\s]+([\d.]+)/i);
-  return match
-    ? {
-        product: match[1],
-        headlinePrice: `¥${match[2]} / 1M input`,
-        secondaryPrice: `¥${match[3]} / 1M output`,
-        officialUpdatedAt: parseOfficialUpdatedAt(text),
-        note: "Tencent TokenHub flagship text model, online inference in Guangzhou."
-      }
-    : null;
+  const parsed = parseLabeledPriceTable(html, /^Hy\d+(?:\.\d+)?$/i, "CNY");
+  return parsed ? { ...parsed, officialUpdatedAt: parseOfficialUpdatedAt(normalizedText(html)), note: "按明确输入/输出表头提取；地域与计费档位需核对官方文档。" } : null;
 }
 
 function parseDeepSeek(html: string): ParsedPrice | null {
@@ -158,33 +97,8 @@ function parseDeepSeek(html: string): ParsedPrice | null {
 }
 
 function parseMiniMax(html: string): ParsedPrice | null {
-  const text = normalizedText(html);
-  const candidates = [...text.matchAll(/(MiniMax-M\d+(?:\.\d+)*)\b/gi)].sort(
-    (a, b) => versionScore(b[1]) - versionScore(a[1])
-  );
-
-  for (const candidate of candidates) {
-    const window = text.slice(candidate.index, (candidate.index ?? 0) + 600);
-    const values = [...window.matchAll(/\$([\d.]+)/g)].map((match) => Number(match[1]));
-    if (values.length >= 4) {
-      return {
-        product: candidate[1],
-        headlinePrice: `$${Math.min(values[0], values[1])} / 1M input`,
-        secondaryPrice: `$${Math.min(values[2], values[3])} / 1M output`,
-        note: "Official MiniMax API rate for the standard <=512K context tier."
-      };
-    }
-    if (values.length >= 2) {
-      return {
-        product: candidate[1],
-        headlinePrice: `$${values[0]} / 1M input`,
-        secondaryPrice: `$${values[1]} / 1M output`,
-        note: "Official MiniMax API rate for the standard context tier."
-      };
-    }
-  }
-
-  return null;
+  const parsed = parseLabeledPriceTable(html, /^MiniMax-M\d+(?:\.\d+)?$/i, "USD");
+  return parsed ? { ...parsed, note: "按明确输入/输出表头提取，不自动选择促销低价；上下文档位需核对官方文档。" } : null;
 }
 
 function parseDoubao(html: string): ParsedPrice | null {
@@ -308,14 +222,21 @@ export async function refreshPricingSnapshot() {
           throw new Error("Official page loaded, but the flagship price row could not be parsed.");
         }
 
+        const text = normalizedText(html);
+        const modelIndex = text.toLowerCase().indexOf(parsed.product.toLowerCase());
+        const evidenceExcerpt = parsed.evidenceExcerpt ?? (modelIndex >= 0 ? text.slice(modelIndex, modelIndex + 1600) : "");
+        if (!evidenceExcerpt) throw new Error("缺少与模型对应的原文价格证据。");
         return {
           ...previous,
           ...parsed,
+          officialUpdatedAt: parsed.officialUpdatedAt ?? null,
           sourceUrl: definition.sourceUrl,
-          verifiedAt: now,
+          parsedAt: now,
+          evidenceExcerpt,
+          scopeConfirmed: false,
           lastAttemptedAt: now,
-          verificationStatus: "verified" as const,
-          verificationMessage: "Official page fetched and flagship price parsed successfully.",
+          verificationStatus: "parsed" as const,
+          verificationMessage: "已获取官方页面并提取价格，尚未完整核实上下文、缓存、地区和促销条件；不等同于人工核验。",
           priceChangedAt: hasPriceChanged(previous, parsed) ? now : previous.priceChangedAt ?? previous.verifiedAt
         };
       } catch (error) {
@@ -339,6 +260,7 @@ export async function refreshPricingSnapshot() {
   return {
     refreshedAt: now,
     entries,
-    verifiedCount: entries.filter((entry) => entry.verificationStatus === "verified").length
+    verifiedCount: 0,
+    parsedCount: entries.filter((entry) => entry.verificationStatus === "parsed").length
   };
 }

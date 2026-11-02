@@ -1,3 +1,4 @@
+import { createAiBudget, type AiBudget } from "@/ai-budget";
 import { summarizeSnippet, suggestTags } from "@/lib/ai/fallback";
 import { DashboardBrief, Signal, Tag } from "@/lib/types";
 import { buildFallbackBrief, selectBriefSignals } from "@/lib/radar/brief";
@@ -70,11 +71,12 @@ async function callOpenAiLikeProvider(provider: ProviderConfig, title: string, s
       },
       body: JSON.stringify({
         model: provider.model,
+        max_output_tokens: 800,
         input: [
           {
             role: "system",
             content:
-              "You summarize first-hand AI product updates and AI research papers in one English sentence, create a concise Chinese title that explains the practical meaning for Chinese readers, and suggest up to four tags from: Agent, Coding, Search, Multimodal, Open Source, Enterprise, Model Release, API, Infrastructure, Research. For a paper, state the problem, method, and main result when available. Return JSON with summary, titleZh, and tags. The Chinese title must be natural Simplified Chinese, under 28 Chinese characters, and should not be a literal word-by-word translation."
+              "You summarize first-hand AI product updates and AI research papers in one English sentence, create a concise Chinese title that explains the practical meaning for Chinese readers, and suggest up to four tags from: Agent, Coding, Search, Multimodal, Open Source, Enterprise, Model Release, API, Infrastructure, Research, Finance. For a paper, state the problem, method, and main result when available. For a finance benchmark or dataset release, state what it covers (task, market, language, size), who published it, and how it can be used for evaluation or training. Return JSON with summary, titleZh, and tags. The Chinese title must be natural Simplified Chinese, under 28 Chinese characters, and should not be a literal word-by-word translation."
           },
           {
             role: "user",
@@ -125,13 +127,14 @@ async function callOpenAiLikeProvider(provider: ProviderConfig, title: string, s
     },
     body: JSON.stringify({
       model: provider.model,
+      max_tokens: 800,
       temperature: 0.1,
       response_format: { type: "json_object" },
       messages: [
         {
           role: "system",
           content:
-            "You summarize first-hand AI product updates and AI research papers in one English sentence, create a concise Chinese title that explains the practical meaning for Chinese readers, and suggest up to four tags from: Agent, Coding, Search, Multimodal, Open Source, Enterprise, Model Release, API, Infrastructure, Research. For a paper, state the problem, method, and main result when available. Return a JSON object with summary, titleZh, and tags. The Chinese title must be natural Simplified Chinese, under 28 Chinese characters, and should not be a literal word-by-word translation."
+            "You summarize first-hand AI product updates and AI research papers in one English sentence, create a concise Chinese title that explains the practical meaning for Chinese readers, and suggest up to four tags from: Agent, Coding, Search, Multimodal, Open Source, Enterprise, Model Release, API, Infrastructure, Research, Finance. For a paper, state the problem, method, and main result when available. For a finance benchmark or dataset release, state what it covers (task, market, language, size), who published it, and how it can be used for evaluation or training. Return a JSON object with summary, titleZh, and tags. The Chinese title must be natural Simplified Chinese, under 28 Chinese characters, and should not be a literal word-by-word translation."
         },
         {
           role: "user",
@@ -158,13 +161,14 @@ export async function enrichSignalWithAi(input: {
   title: string;
   snippet: string;
   contentKind?: string;
-}): Promise<AiResult> {
+}, budget: AiBudget = createAiBudget()): Promise<AiResult> {
   const providers = getProviders();
 
   for (const provider of providers) {
+    if (!budget.take()) break;
     try {
-      return await callOpenAiLikeProvider(provider, input.title, input.snippet, input.contentKind ?? "AI product update");
-    } catch {}
+      return await callOpenAiLikeProvider(provider, input.title.slice(0, 300), input.snippet.slice(0, 2400), input.contentKind ?? "AI product update");
+    } catch (error) { console.warn(`[ai] ${provider.name} enrichment failed`, error instanceof Error ? error.message : "Unknown error"); }
   }
 
   return {
@@ -205,7 +209,7 @@ async function callBriefProvider(provider: ProviderConfig, signals: Signal[]) {
     company: signal.company,
     sourceName: signal.sourceName,
     url: signal.url,
-    sourceExcerpt: signal.rawContentSnippet,
+    sourceExcerpt: signal.rawContentSnippet.slice(0, 1800),
     category: signal.category,
     publishedAt: signal.publishedAt,
     summary: signal.summary,
@@ -221,6 +225,7 @@ async function callBriefProvider(provider: ProviderConfig, signals: Signal[]) {
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${provider.apiKey}` },
       body: JSON.stringify({
         model: provider.model,
+        max_output_tokens: 1600,
         input: [
           { role: "system", content: system },
           { role: "user", content: JSON.stringify(evidence) }
@@ -259,6 +264,7 @@ async function callBriefProvider(provider: ProviderConfig, signals: Signal[]) {
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${provider.apiKey}` },
     body: JSON.stringify({
       model: provider.model,
+      max_tokens: 1600,
       temperature: 0.1,
       response_format: { type: "json_object" },
       messages: [
@@ -274,12 +280,13 @@ async function callBriefProvider(provider: ProviderConfig, signals: Signal[]) {
   return coerceBrief(parseJsonObject<BriefPayload>(raw), signals);
 }
 
-export async function generateDashboardBrief(signals: Signal[]) {
+export async function generateDashboardBrief(signals: Signal[], budget: AiBudget = createAiBudget()) {
   if (!selectBriefSignals(signals).length) return buildFallbackBrief(signals);
   for (const provider of getProviders()) {
+    if (!budget.take()) break;
     try {
       return await callBriefProvider(provider, signals);
-    } catch {}
+    } catch (error) { console.warn(`[ai] ${provider.name} brief failed`, error instanceof Error ? error.message : "Unknown error"); }
   }
 
   return buildFallbackBrief(signals);

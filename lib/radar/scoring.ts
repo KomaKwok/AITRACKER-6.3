@@ -12,7 +12,8 @@ const tagWeights: Partial<Record<Tag, number>> = {
   "Model Release": 14,
   API: 10,
   Infrastructure: 9,
-  Research: 10
+  Research: 10,
+  Finance: 10
 };
 
 const highMaterialityTerms = [
@@ -73,6 +74,8 @@ function countMatches(haystack: string, terms: string[]) {
 }
 
 export function calculateFreshnessScore(publishedAt: string) {
+  const timestamp = Date.parse(publishedAt);
+  if (!Number.isFinite(timestamp) || timestamp > Date.now()) return 0;
   const ageHours = differenceInHours(new Date(), parseISO(publishedAt));
   if (ageHours <= 24) {
     return 100;
@@ -102,8 +105,10 @@ export function calculateFirstHandScore(input: {
 
   if (strategy.includes("release-notes") || strategy.includes("changelog")) {
     base = 96;
-  } else if (strategy.includes("daily-papers")) {
+  } else if (strategy.includes("daily-papers") || strategy.includes("paper-search")) {
     base = 82;
+  } else if (strategy.includes("dataset-hub")) {
+    base = 78;
   } else if (strategy.includes("rss") || strategy.includes("atom") || strategy.includes("feed")) {
     base = 88;
   } else if (strategy.includes("help-center")) {

@@ -10,7 +10,8 @@ const keywordTags: Array<{ tag: Tag; terms: string[] }> = [
   { tag: "Model Release", terms: ["model", "release", "weights", "checkpoint"] },
   { tag: "API", terms: ["api", "endpoint", "platform", "inference"] },
   { tag: "Infrastructure", terms: ["infrastructure", "deployment", "runtime", "latency"] },
-  { tag: "Research", terms: ["paper", "study", "benchmark", "dataset", "training", "evaluation"] }
+  { tag: "Research", terms: ["paper", "study", "benchmark", "dataset", "training", "evaluation"] },
+  { tag: "Finance", terms: ["financ", "fintech", "trading", "stock", "bank", "credit", "insurance", "accounting", "earnings", "edgar", "portfolio", "金融", "财务", "证券", "财报"] }
 ];
 
 export function summarizeSnippet(title: string, snippet: string) {

@@ -1,7 +1,7 @@
 # AI Tracker 官方动态阅读包
 
-生成时间: 2026-08-30 13:51
-信号总数: 65
+生成时间: 2026-11-02 15:54
+信号总数: 196
 
 ## 可直接交给 AI 的分析提示词
 
@@ -18,318 +18,306 @@
 
 ## 最新信号
 
-- [CritICL: Inference-Time Weak-to-Strong Generalization from Small Language Model Failure Modes](https://arxiv.org/abs/2608.27455)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:59
-  - 标签: Research, Coding, Model Release
-  - 评分: 一手 49 / 热度 77 / 综合 67
-  - 摘要: Recent advances in inference-time scaling have significantly improved the reasoning performance of large language models (LLMs).
-- [SWE-Prime: Fewer Trajectories, Better Performance](https://arxiv.org/abs/2608.27449)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:58
-  - 标签: Research, Agent, Multimodal, Model Release
-  - 评分: 一手 49 / 热度 100 / 综合 79
-  - 摘要: To improve large language models' ability to resolve real-world software issues, prior work has focused on constructing large-scale agent trajectory datasets and performing supervised fine-tuning (SFT) on successful trajectories.
-- [Boosting LLM Exploration via Weak-Model Guidance in RLVR](https://arxiv.org/abs/2608.27420)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:45
-  - 标签: Research, Model Release
-  - 评分: 一手 49 / 热度 82 / 综合 76
-  - 摘要: Reinforcement Learning with Verifiable Rewards (RLVR) significantly improves LLM reasoning but often causes a drop in policy entropy, leading to narrowed reasoning coverage and degraded pass@$k$ for large $k$.
-- [Consolidating RLVR Capabilities Across Domains: A Deep Dive into Fusion Paradigms](https://arxiv.org/abs/2608.27409)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:38
-  - 标签: Research, Model Release
-  - 评分: 一手 49 / 热度 92 / 综合 78
-  - 摘要: Reinforcement learning with verifiable rewards (RLVR) improves specific capabilities of large language models, but covering multiple capabilities often involves training separate domain experts and subsequently consolidating them.
-- [Making Clinical Language Models Auditable: Concept-Guided Fine-Tuning for Robust Prediction](https://arxiv.org/abs/2608.27397)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:28
-  - 标签: Research, Coding, Search, Model Release
-  - 评分: 一手 49 / 热度 91 / 综合 75
-  - 摘要: Clinical language models can achieve strong in-hospital accuracy yet fail under deployment shifts because they exploit note-specific artifacts (e.
-- [RATIO: A Benchmark for Retrieval Across Typed Ideation Operations in Scientific Literature](https://arxiv.org/abs/2608.27394)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:24
-  - 标签: Research, Search, Multimodal
-  - 评分: 一手 49 / 热度 94 / 综合 78
-  - 摘要: Retrieved scientific literature can serve as inspiration for both human and AI scientists.
-- [CorporateBench: Large-Scale Q&A Benchmarking with Temporal Knowledge Bases](https://arxiv.org/abs/2608.27391)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:23
-  - 标签: Research, Coding, Search, Enterprise
-  - 评分: 一手 49 / 热度 97.5 / 综合 79
-  - 摘要: LLMs are increasingly able to answer complex questions about enterprise-scale document collections.
-- [Puro-2B: Poor Lab's Qwen2-1.5B Trained on RTX 5090 within $5090](https://arxiv.org/abs/2608.27370)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:07
-  - 标签: Research, Coding, Model Release
-  - 评分: 一手 49 / 热度 87 / 综合 73
-  - 摘要: Language model pretraining has become almost synonymous with prohibitive cost, placing it out of reach for much of the academic and open-source communities.
-- [Settings search](https://agent.minimax.io/docs/changelog)
+- [等你回答，一眼可见 ：Agent 提问等你回答时，侧边栏会在对应会话上标出「需要用户输入」。](https://agent.minimax.io/docs/changelog)
   - 公司: MiniMax
   - 产品: MiniMax Agent
   - 来源: MiniMax Agent Changelog / Global
   - 类型: Feature
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Agent, Search, Model Release
-  - 评分: 一手 100 / 热度 77 / 综合 79
-  - 摘要: Settings search: Quickly find model, connection, shortcut, Worktree, and custom instruction settings by keyword.
-- [PAWBench: How Far Are We from Probabilistically Aligned World Modeling?](https://huggingface.co/papers/2608.27345)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Multimodal, Model Release
-  - 评分: 一手 86 / 热度 97 / 综合 89
-  - 摘要: The study formalizes probabilistic alignment for world models, introduces PAWBench and PAWEval to evaluate video generators as stochastic samplers, and finds current models fail to match reference behavior distributions.
-- [UrbanGround: From Local Perception to Spatial Agency in a Real-Scale City](https://huggingface.co/papers/2608.27456)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Agent, Multimodal, Model Release
-  - 评分: 一手 86 / 热度 100 / 综合 87
-  - 摘要: UrbanGround evaluates whether multimodal language model agents can sustain reliable navigation and spatial reasoning in a realistic 3D city replica, revealing that local perceptual skills fail to compose into extended goal-directed behavior.
-- [TTPO: Test-Time Policy Optimization](https://huggingface.co/papers/2608.27448)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Multimodal, Model Release
-  - 评分: 一手 86 / 热度 97 / 综合 89
-  - 摘要: Test-Time Policy Optimization enables label-free test-time training for mathematical reasoning by asymmetrically distilling agreeing rollouts and penalizing disagreeing ones, matching supervised performance.
-- [Self-OPD: On-Policy Distillation for Flow Matching Models without Teacher](https://huggingface.co/papers/2608.26872)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Multimodal, Model Release
-  - 评分: 一手 86 / 热度 87 / 综合 87
-  - 摘要: Self-OPD eliminates task-specific teachers in flow matching by using self-explored stochastic branches and normalized advantages to optimize the velocity field for multi-objective alignment.
-- [What Makes Good Agentic Data? An ACE Lens on Data Generation for LLM Agents](https://huggingface.co/papers/2608.27260)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Agent
-  - 评分: 一手 86 / 热度 81 / 综合 86
-  - 摘要: Agentic data generation is framed as constrained distribution design over factorized experience tuples, emphasizing execution-grounded accuracy, learner-relative complexity, and diversity rather than scale alone.
-- [PILOT in the Loop: Live Self-Improvement for Long-Horizon Agents](https://huggingface.co/papers/2608.26530)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Agent
-  - 评分: 一手 86 / 热度 91 / 综合 88
-  - 摘要: PILOT enables live self-improvement by allowing a supervisor to steer active workers and distilling execution experience into reusable skills, improving accuracy and efficiency.
-
-## Research Community
-
-- [CritICL: Inference-Time Weak-to-Strong Generalization from Small Language Model Failure Modes](https://arxiv.org/abs/2608.27455)
+  - 发布时间: 2026-10-31 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 56 / 综合 76
+  - 摘要: 等你回答，一眼可见 ：Agent 提问等你回答时，侧边栏会在对应会话上标出「需要用户输入」。.
+- [程序化工具调用（PTC，Beta） ：在「设置 › 通用」中开启后，Agent 可以通过代码组合调用工具，适合批量处理和多步任务。开启后在新对话或上下文压缩后生效。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-31 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 56 / 综合 78
+  - 摘要: 程序化工具调用（PTC，Beta） ：在「设置 › 通用」中开启后，Agent 可以通过代码组合调用工具，适合批量处理和多步任务。开启后在新对话或上下文压缩后生效。.
+- [Latent Reasoning in Continuous Space for Unified Multimodal Models](https://arxiv.org/abs/2610.42149)
   - 公司: Research Community
   - 产品: Recent AI Papers
   - 来源: arXiv Recent AI Papers / Global
   - 类型: Paper
-  - 发布时间: 2026-08-28 01:59
-  - 标签: Research, Coding, Model Release
-  - 评分: 一手 49 / 热度 77 / 综合 67
-  - 摘要: Recent advances in inference-time scaling have significantly improved the reasoning performance of large language models (LLMs).
-- [SWE-Prime: Fewer Trajectories, Better Performance](https://arxiv.org/abs/2608.27449)
+  - 发布时间: 2026-10-31 01:59
+  - 标签: Research, Multimodal, Model Release
+  - 评分: 一手 49 / 热度 97 / 综合 79
+  - 摘要: Unified Multimodal Models (UMMs) achieve remarkable success on diverse multimodal understanding and generation tasks, yet they still struggle to effectively leverage language-based chain-of-thought reasoning for image generation.
+- [Flide: Accelerating Decision Inference with Exact State Forking](https://arxiv.org/abs/2610.42148)
   - 公司: Research Community
   - 产品: Recent AI Papers
   - 来源: arXiv Recent AI Papers / Global
   - 类型: Paper
-  - 发布时间: 2026-08-28 01:58
-  - 标签: Research, Agent, Multimodal, Model Release
+  - 发布时间: 2026-10-31 01:59
+  - 标签: Research, Agent, Model Release, Infrastructure
   - 评分: 一手 49 / 热度 100 / 综合 79
-  - 摘要: To improve large language models' ability to resolve real-world software issues, prior work has focused on constructing large-scale agent trajectory datasets and performing supervised fine-tuning (SFT) on successful trajectories.
-- [Boosting LLM Exploration via Weak-Model Guidance in RLVR](https://arxiv.org/abs/2608.27420)
+  - 摘要: Decision models such as Jev have emerged as a highly promising paradigm for LLM agent systems, providing lightweight and reliable categorical reasoning for rapid System One execution.
+- [RoboArchitect: Automating the Design of Robotic Agents with Persistent Memory](https://arxiv.org/abs/2610.42141)
   - 公司: Research Community
   - 产品: Recent AI Papers
   - 来源: arXiv Recent AI Papers / Global
   - 类型: Paper
-  - 发布时间: 2026-08-28 01:45
+  - 发布时间: 2026-10-31 01:58
+  - 标签: Research, Agent, Coding, Multimodal
+  - 评分: 一手 49 / 热度 100 / 综合 79
+  - 摘要: Recent work shows that a frozen robot policy performs far better inside an agent harness, where control code decides when to query the policy, consult vision tools, or command the arm directly.
+- [ACCT: Asymmetric Cross-LLM Context Transfer](https://arxiv.org/abs/2610.42116)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:50
+  - 标签: Research, Model Release, Infrastructure
+  - 评分: 一手 49 / 热度 96.5 / 综合 77
+  - 摘要: In real-world deployments, large language model (LLM) systems are increasingly evolving from single-model invocation toward heterogeneous deployments in which different models are dynamically invoked for inference.
+- [Subquadratic Attention with a Hierarchical Tree-Structured Indexer](https://arxiv.org/abs/2610.42112)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:48
+  - 标签: Research, Agent, Coding, Search
+  - 评分: 一手 49 / 热度 100 / 综合 79
+  - 摘要: The quadratic scaling of attention is a fundamental bottleneck limiting the long-context capabilities of large language models (LLMs).
+- [Hyperbolic Inverse Reinforcement Learning](https://arxiv.org/abs/2610.42104)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:46
+  - 标签: Research, Coding, Model Release
+  - 评分: 一手 49 / 热度 77 / 综合 74
+  - 摘要: . While prior IRL reward functions have been implemented through a variety of techniques including linear weights, neural networks, or other function approximators, none make assumptions about the geometry of the underly.
+- [Towards Understanding the Impact of Plasticity Loss on Reinforcement Learning in Stochastic Environments](https://arxiv.org/abs/2610.42100)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:43
+  - 标签: Research, Agent
+  - 评分: 一手 49 / 热度 81 / 综合 68
+  - 摘要: Deep reinforcement learning (RL) is a powerful framework for sequential decision-making.
+- [RAMA: Retrieval-Augmented Multi-Agent Routing with Episodic Memory for LEO Satellite Networks](https://arxiv.org/abs/2610.42068)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:26
+  - 标签: Research, Agent, Search, Infrastructure
+  - 评分: 一手 49 / 热度 79.5 / 综合 70
+  - 摘要: Low-Earth orbit (LEO) satellite networks present a challenging routing environment due to rapidly changing topology, traffic, and link conditions.
+- [CRoS: Causality Reward on Scrambled CoTs Improves Accuracy and Reasoning Faithfulness](https://arxiv.org/abs/2610.42054)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:18
   - 标签: Research, Model Release
   - 评分: 一手 49 / 热度 82 / 综合 76
-  - 摘要: Reinforcement Learning with Verifiable Rewards (RLVR) significantly improves LLM reasoning but often causes a drop in policy entropy, leading to narrowed reasoning coverage and degraded pass@$k$ for large $k$.
-- [Consolidating RLVR Capabilities Across Domains: A Deep Dive into Fusion Paradigms](https://arxiv.org/abs/2608.27409)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:38
-  - 标签: Research, Model Release
-  - 评分: 一手 49 / 热度 92 / 综合 78
-  - 摘要: Reinforcement learning with verifiable rewards (RLVR) improves specific capabilities of large language models, but covering multiple capabilities often involves training separate domain experts and subsequently consolidating them.
-- [Making Clinical Language Models Auditable: Concept-Guided Fine-Tuning for Robust Prediction](https://arxiv.org/abs/2608.27397)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:28
-  - 标签: Research, Coding, Search, Model Release
-  - 评分: 一手 49 / 热度 91 / 综合 75
-  - 摘要: Clinical language models can achieve strong in-hospital accuracy yet fail under deployment shifts because they exploit note-specific artifacts (e.
-- [RATIO: A Benchmark for Retrieval Across Typed Ideation Operations in Scientific Literature](https://arxiv.org/abs/2608.27394)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:24
-  - 标签: Research, Search, Multimodal
-  - 评分: 一手 49 / 热度 94 / 综合 78
-  - 摘要: Retrieved scientific literature can serve as inspiration for both human and AI scientists.
-- [CorporateBench: Large-Scale Q&A Benchmarking with Temporal Knowledge Bases](https://arxiv.org/abs/2608.27391)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:23
-  - 标签: Research, Coding, Search, Enterprise
-  - 评分: 一手 49 / 热度 97.5 / 综合 79
-  - 摘要: LLMs are increasingly able to answer complex questions about enterprise-scale document collections.
-- [Puro-2B: Poor Lab's Qwen2-1.5B Trained on RTX 5090 within $5090](https://arxiv.org/abs/2608.27370)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-28 01:07
-  - 标签: Research, Coding, Model Release
-  - 评分: 一手 49 / 热度 87 / 综合 73
-  - 摘要: Language model pretraining has become almost synonymous with prohibitive cost, placing it out of reach for much of the academic and open-source communities.
-- [PAWBench: How Far Are We from Probabilistically Aligned World Modeling?](https://huggingface.co/papers/2608.27345)
+  - 摘要: Reinforcement learning with verifiable rewards (RLVR) has become the standard method for training language models to reason.
+- [Fair use benefits everyone](https://openai.com/index/fair-use-benefits-everyone)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-30 08:00
+  - 标签: Research
+  - 评分: 一手 81 / 热度 55 / 综合 78
+  - 摘要: OpenAI shares excerpts from court briefs by creators, academics, accessibility advocates, and legal experts, among others, on how fair use supports AI training and innovation.
+- [Probing Spatial State Representations in Visual Foundation Models](https://huggingface.co/papers/2610.40636)
   - 公司: Research Community
   - 产品: AI Research
   - 来源: Hugging Face Daily Papers / Global
   - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Multimodal, Model Release
-  - 评分: 一手 86 / 热度 97 / 综合 89
-  - 摘要: The study formalizes probabilistic alignment for world models, introduces PAWBench and PAWEval to evaluate video generators as stochastic samplers, and finds current models fail to match reference behavior distributions.
-- [UrbanGround: From Local Perception to Spatial Agency in a Real-Scale City](https://huggingface.co/papers/2608.27456)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Agent, Multimodal, Model Release
-  - 评分: 一手 86 / 热度 100 / 综合 87
-  - 摘要: UrbanGround evaluates whether multimodal language model agents can sustain reliable navigation and spatial reasoning in a realistic 3D city replica, revealing that local perceptual skills fail to compose into extended goal-directed behavior.
-- [TTPO: Test-Time Policy Optimization](https://huggingface.co/papers/2608.27448)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Multimodal, Model Release
-  - 评分: 一手 86 / 热度 97 / 综合 89
-  - 摘要: Test-Time Policy Optimization enables label-free test-time training for mathematical reasoning by asymmetrically distilling agreeing rollouts and penalizing disagreeing ones, matching supervised performance.
-- [Self-OPD: On-Policy Distillation for Flow Matching Models without Teacher](https://huggingface.co/papers/2608.26872)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Multimodal, Model Release
-  - 评分: 一手 86 / 热度 87 / 综合 87
-  - 摘要: Self-OPD eliminates task-specific teachers in flow matching by using self-explored stochastic branches and normalized advantages to optimize the velocity field for multi-objective alignment.
-- [What Makes Good Agentic Data? An ACE Lens on Data Generation for LLM Agents](https://huggingface.co/papers/2608.27260)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Agent
-  - 评分: 一手 86 / 热度 81 / 综合 86
-  - 摘要: Agentic data generation is framed as constrained distribution design over factorized experience tuples, emphasizing execution-grounded accuracy, learner-relative complexity, and diversity rather than scale alone.
-- [PILOT in the Loop: Live Self-Improvement for Long-Horizon Agents](https://huggingface.co/papers/2608.26530)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-27 08:00
-  - 标签: Research, Agent
-  - 评分: 一手 86 / 热度 91 / 综合 88
-  - 摘要: PILOT enables live self-improvement by allowing a supervisor to steer active workers and distilling execution experience into reusable skills, improving accuracy and efficiency.
-- [TailSFT: Filtered Fine-Tuning Improves Post-Training Performance](https://arxiv.org/abs/2608.25756)
-  - 公司: Research Community
-  - 产品: Recent AI Papers
-  - 来源: arXiv Recent AI Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-26 21:04
-  - 标签: Research, Agent, Coding, Model Release
-  - 评分: 一手 49 / 热度 100 / 综合 76
-  - 摘要: Reinforcement learning post-training drives reasoning and agentic capabilities in modern AI systems, yet a growing body of work shows that it is most effective when used to fine-tune an already capable base model.
-- [Agentic Game Development as a Verifiable Trajectory Data Engine for Scaling World Models](https://huggingface.co/papers/2608.25518)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-26 08:00
-  - 标签: Research, Agent, Coding, Multimodal
-  - 评分: 一手 86 / 热度 91 / 综合 88
-  - 摘要: Game engines provide executable verification and long-horizon trajectories for reinforcement learning post-training of spatial world models, motivating a human-engine verification paradigm.
-- [Zero-WAM: In-Context World-Action Modeling from Human Videos for Open-Ended Task Generalization](https://huggingface.co/papers/2608.26103)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-26 08:00
-  - 标签: Research, Multimodal, Model Release
-  - 评分: 一手 86 / 热度 100 / 综合 89
-  - 摘要: Zero-WAM enables robotic manipulation of unseen tasks by conditioning a causal video-action model on in-context human video guidance, supported by an automatically generated dataset and a future-chunk prediction objective.
-- [GameWAM: A World Action Model for Video Games](https://huggingface.co/papers/2608.26200)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-25 08:00
-  - 标签: Research, Agent, Search, Multimodal
-  - 评分: 一手 86 / 热度 100 / 综合 89
-  - 摘要: GameWAM is a unified world-action model for native video-game control that jointly predicts future visuals and executable keyboard-mouse actions using block-causal flow matching, mode-specific distributions, and block-cycle replanning.
-- [Training Agents to Evolve with Their Harness: TaoLive Digital Avatar Agent Technical Report](https://huggingface.co/papers/2608.15763)
-  - 公司: Research Community
-  - 产品: AI Research
-  - 来源: Hugging Face Daily Papers / Global
-  - 类型: Paper
-  - 发布时间: 2026-08-22 08:00
-  - 标签: Research, Agent, Model Release, API
-  - 评分: 一手 86 / 热度 100 / 综合 85
-  - 摘要: Harness-Aware Training enables compact models to adapt to evolving digital-avatar harness configurations with low latency and high accuracy.
+  - 发布时间: 2026-10-30 01:58
+  - 标签: Research, Search, Multimodal, Model Release
+  - 评分: 一手 86 / 热度 71 / 综合 77
+  - 摘要: probes on ten representations under streaming egocentric observations of static indoor environments. The resulting capability profiles vary across tasks, network layers, and prefix lengths: strong readout of the visible.
+- [An updated Model Spec for more capable and beneficial AI](https://openai.com/index/updated-model-spec)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-30 01:00
+  - 标签: Model Release
+  - 评分: 一手 81 / 热度 57 / 综合 67
+  - 摘要: OpenAI’s updated Model Spec outlines five core values to guide more capable AI toward sound judgment, human agency, and faithfulness to human intent.
+- [How we detect frontier model misalignment](https://openai.com/index/how-we-detect-frontier-model-misalignment)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-29 17:00
+  - 标签: Agent, Model Release
+  - 评分: 一手 81 / 热度 73 / 综合 71
+  - 摘要: OpenAI uses layered monitoring to detect frontier model misalignment and unauthorized agent behavior so responders can intervene before incidents escalate.
 
 ## MiniMax
 
+- [等你回答，一眼可见 ：Agent 提问等你回答时，侧边栏会在对应会话上标出「需要用户输入」。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-31 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 56 / 综合 76
+  - 摘要: 等你回答，一眼可见 ：Agent 提问等你回答时，侧边栏会在对应会话上标出「需要用户输入」。.
+- [程序化工具调用（PTC，Beta） ：在「设置 › 通用」中开启后，Agent 可以通过代码组合调用工具，适合批量处理和多步任务。开启后在新对话或上下文压缩后生效。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-31 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 56 / 综合 78
+  - 摘要: 程序化工具调用（PTC，Beta） ：在「设置 › 通用」中开启后，Agent 可以通过代码组合调用工具，适合批量处理和多步任务。开启后在新对话或上下文压缩后生效。.
+- [修复 BYOK 模型拖拽排序保存后恢复原顺序的问题。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-04 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 46 / 综合 67
+  - 摘要: 修复 BYOK 模型拖拽排序保存后恢复原顺序的问题。. No additional source detail is available; needs verification.
+- [修复部分问卷续接和上下文压缩后的对话中断问题，并完善模型超时及部分网络错误的自动重试。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-04 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 46 / 综合 67
+  - 摘要: 修复部分问卷续接和上下文压缩后的对话中断问题，并完善模型超时及部分网络错误的自动重试。.
+- [Agent 能力升级 ：优化 Computer Use、Mini App、自定义界面外观、Git Graph 面板及 Agent 实时执行动态等体验。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-09-30 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 56 / 综合 69
+  - 摘要: Agent 能力升级 ：优化 Computer Use、Mini App、自定义界面外观、Git Graph 面板及 Agent 实时执行动态等体验。.
+- [M Plan 上线 ：承接并拓展 Token Plan 的订阅能力，订阅价格与文本使用额度保持不变，部分档位支持包括 H3 在内的 MiniMax 全系列模型。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-09-30 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 46 / 综合 67
+  - 摘要: M Plan 上线 ：承接并拓展 Token Plan 的订阅能力，订阅价格与文本使用额度保持不变，部分档位支持包括 H3 在内的 MiniMax 全系列模型。.
+- [国庆七日不限量 ：10 月 1 日至 7 日，所有已订阅用户在 MiniMax Code 内使用 M3](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-09-30 08:00
+  - 标签: Agent, Coding, Model Release
+  - 评分: 一手 100 / 热度 58 / 综合 75
+  - 摘要: 国庆七日不限量 ：10 月 1 日至 7 日，所有已订阅用户在 MiniMax Code 内使用 M3.
+- [老用户积分回馈 ：本次更新发布后 24 小时内，为所有 Token Plan 用户发放额外积分福利。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-09-30 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 46 / 综合 67
+  - 摘要: 老用户积分回馈 ：本次更新发布后 24 小时内，为所有 Token Plan 用户发放额外积分福利。.
+- [M3](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-09-28 08:00
+  - 标签: Agent, Coding, Model Release
+  - 评分: 一手 100 / 热度 58 / 综合 75
+  - 摘要: 1-Flash-Preview ：MiniMax 最新文本模型首发接入 MiniMax Code，覆盖从 Bug 修复到完整功能开发的日常开发任务。.
+- [无限画布 HTML 预览与标注 ：支持将 HTML 文件拖入画布并排预览、滚动查看长页面、调整预览尺寸，并对页面元素或选区添加评论后交给 Agent 修改。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-09-14 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 56 / 综合 73
+  - 摘要: 无限画布 HTML 预览与标注 ：支持将 HTML 文件拖入画布并排预览、滚动查看长页面、调整预览尺寸，并对页面元素或选区添加评论后交给 Agent 修改。.
+- [Subagent 独立对话 ：Subagent 新增独立对话入口，并支持集中配置名称、头像、工作指令和模型。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-09-14 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 56 / 综合 73
+  - 摘要: Subagent 独立对话 ：Subagent 新增独立对话入口，并支持集中配置名称、头像、工作指令和模型。.
+- [站内信 ：左下角新增消息中心，集中展示版本更新、官方活动、使用教程和账户相关提醒。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-09-14 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 46 / 综合 71
+  - 摘要: 站内信 ：左下角新增消息中心，集中展示版本更新、官方活动、使用教程和账户相关提醒。.
+- [更新 macOS 应用签名证书，提升安装与启动兼容性。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-09-11 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 46 / 综合 67
+  - 摘要: 更新 macOS 应用签名证书，提升安装与启动兼容性。. No additional source detail is available; needs verification.
+- [H3 Max ：接入 H3 Max 视频模型，支持文生视频、图生视频、480p/768p 分辨率和同步生成声音。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-09-08 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 46 / 综合 67
+  - 摘要: H3 Max ：接入 H3 Max 视频模型，支持文生视频、图生视频、480p/768p 分辨率和同步生成声音。.
+- [Git 与代码审查 ：支持审查全部未提交改动或上一轮 Agent 产生的修改，可直接打开原文件、标记已查看，并保留 Diff 展示偏好。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-09-08 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 56 / 综合 69
+  - 摘要: Git 与代码审查 ：支持审查全部未提交改动或上一轮 Agent 产生的修改，可直接打开原文件、标记已查看，并保留 Diff 展示偏好。.
+- [记忆管理 ：设置页新增记忆管理能力，新建对话时也可以选择是否使用和生成记忆。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-08-27 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 46 / 综合 67
+  - 摘要: 记忆管理 ：设置页新增记忆管理能力，新建对话时也可以选择是否使用和生成记忆。.
+- [Browser Use ：增强网页读取、表单填写和问题诊断能力，可辅助识别报错、加载异常和请求失败。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-08-27 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 46 / 综合 67
+  - 摘要: Browser Use ：增强网页读取、表单填写和问题诊断能力，可辅助识别报错、加载异常和请求失败。.
+- [设置搜索 ：支持按关键词快速定位模型、连接、快捷键、Worktree、自定义指令等设置项。](https://agent.minimax.io/docs/changelog)
+  - 公司: MiniMax
+  - 产品: MiniMax Agent
+  - 来源: MiniMax Agent Changelog / Global
+  - 类型: Feature
+  - 发布时间: 2026-08-27 08:00
+  - 标签: Agent
+  - 评分: 一手 100 / 热度 46 / 综合 67
+  - 摘要: 设置搜索 ：支持按关键词快速定位模型、连接、快捷键、Worktree、自定义指令等设置项。.
 - [Settings search](https://agent.minimax.io/docs/changelog)
   - 公司: MiniMax
   - 产品: MiniMax Agent
@@ -339,16 +327,7 @@
   - 标签: Agent, Search, Model Release
   - 评分: 一手 100 / 热度 77 / 综合 79
   - 摘要: Settings search: Quickly find model, connection, shortcut, Worktree, and custom instruction settings by keyword.
-- [H3 video generation](https://agent.minimax.io/docs/changelog)
-  - 公司: MiniMax
-  - 产品: MiniMax Agent
-  - 来源: MiniMax Agent Changelog / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-19 08:00
-  - 标签: Agent, Multimodal, Model Release
-  - 评分: 一手 100 / 热度 68 / 综合 77
-  - 摘要: H3 video generation: The flagship H3 video model is now integrated.
-- [MCP Servers](https://agent.minimax.io/docs/changelog)
+- [H3 视频生成 ：旗舰视频模型 H3 正式接入，结合内置 Skills、Browser Use、Remote Control 和 Goal，就能把创意快速变成视频。](https://agent.minimax.io/docs/changelog)
   - 公司: MiniMax
   - 产品: MiniMax Agent
   - 来源: MiniMax Agent Changelog / Global
@@ -356,238 +335,880 @@
   - 发布时间: 2026-08-19 08:00
   - 标签: Agent
   - 评分: 一手 100 / 热度 46 / 综合 67
-  - 摘要: MCP Servers: Added a dedicated configuration page for viewing, adding, and managing MCP Servers in one place.
-- [Text selection comments and preview](https://agent.minimax.io/docs/changelog)
-  - 公司: MiniMax
-  - 产品: MiniMax Agent
-  - 来源: MiniMax Agent Changelog / Global
+  - 摘要: H3 视频生成 ：旗舰视频模型 H3 正式接入，结合内置 Skills、Browser Use、Remote Control 和 Goal，就能把创意快速变成视频。.
+
+## Research Community
+
+- [Latent Reasoning in Continuous Space for Unified Multimodal Models](https://arxiv.org/abs/2610.42149)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:59
+  - 标签: Research, Multimodal, Model Release
+  - 评分: 一手 49 / 热度 97 / 综合 79
+  - 摘要: Unified Multimodal Models (UMMs) achieve remarkable success on diverse multimodal understanding and generation tasks, yet they still struggle to effectively leverage language-based chain-of-thought reasoning for image generation.
+- [Flide: Accelerating Decision Inference with Exact State Forking](https://arxiv.org/abs/2610.42148)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:59
+  - 标签: Research, Agent, Model Release, Infrastructure
+  - 评分: 一手 49 / 热度 100 / 综合 79
+  - 摘要: Decision models such as Jev have emerged as a highly promising paradigm for LLM agent systems, providing lightweight and reliable categorical reasoning for rapid System One execution.
+- [RoboArchitect: Automating the Design of Robotic Agents with Persistent Memory](https://arxiv.org/abs/2610.42141)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:58
+  - 标签: Research, Agent, Coding, Multimodal
+  - 评分: 一手 49 / 热度 100 / 综合 79
+  - 摘要: Recent work shows that a frozen robot policy performs far better inside an agent harness, where control code decides when to query the policy, consult vision tools, or command the arm directly.
+- [ACCT: Asymmetric Cross-LLM Context Transfer](https://arxiv.org/abs/2610.42116)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:50
+  - 标签: Research, Model Release, Infrastructure
+  - 评分: 一手 49 / 热度 96.5 / 综合 77
+  - 摘要: In real-world deployments, large language model (LLM) systems are increasingly evolving from single-model invocation toward heterogeneous deployments in which different models are dynamically invoked for inference.
+- [Subquadratic Attention with a Hierarchical Tree-Structured Indexer](https://arxiv.org/abs/2610.42112)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:48
+  - 标签: Research, Agent, Coding, Search
+  - 评分: 一手 49 / 热度 100 / 综合 79
+  - 摘要: The quadratic scaling of attention is a fundamental bottleneck limiting the long-context capabilities of large language models (LLMs).
+- [Hyperbolic Inverse Reinforcement Learning](https://arxiv.org/abs/2610.42104)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:46
+  - 标签: Research, Coding, Model Release
+  - 评分: 一手 49 / 热度 77 / 综合 74
+  - 摘要: . While prior IRL reward functions have been implemented through a variety of techniques including linear weights, neural networks, or other function approximators, none make assumptions about the geometry of the underly.
+- [Towards Understanding the Impact of Plasticity Loss on Reinforcement Learning in Stochastic Environments](https://arxiv.org/abs/2610.42100)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:43
+  - 标签: Research, Agent
+  - 评分: 一手 49 / 热度 81 / 综合 68
+  - 摘要: Deep reinforcement learning (RL) is a powerful framework for sequential decision-making.
+- [RAMA: Retrieval-Augmented Multi-Agent Routing with Episodic Memory for LEO Satellite Networks](https://arxiv.org/abs/2610.42068)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:26
+  - 标签: Research, Agent, Search, Infrastructure
+  - 评分: 一手 49 / 热度 79.5 / 综合 70
+  - 摘要: Low-Earth orbit (LEO) satellite networks present a challenging routing environment due to rapidly changing topology, traffic, and link conditions.
+- [CRoS: Causality Reward on Scrambled CoTs Improves Accuracy and Reasoning Faithfulness](https://arxiv.org/abs/2610.42054)
+  - 公司: Research Community
+  - 产品: Recent AI Papers
+  - 来源: arXiv Recent AI Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-31 01:18
+  - 标签: Research, Model Release
+  - 评分: 一手 49 / 热度 82 / 综合 76
+  - 摘要: Reinforcement learning with verifiable rewards (RLVR) has become the standard method for training language models to reason.
+- [Probing Spatial State Representations in Visual Foundation Models](https://huggingface.co/papers/2610.40636)
+  - 公司: Research Community
+  - 产品: AI Research
+  - 来源: Hugging Face Daily Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-30 01:58
+  - 标签: Research, Search, Multimodal, Model Release
+  - 评分: 一手 86 / 热度 71 / 综合 77
+  - 摘要: probes on ten representations under streaming egocentric observations of static indoor environments. The resulting capability profiles vary across tasks, network layers, and prefix lengths: strong readout of the visible.
+- [Does Scaling Toward AGI Depend on What System-1 Lets System-2 Execute?](https://huggingface.co/papers/2610.39497)
+  - 公司: Research Community
+  - 产品: AI Research
+  - 来源: Hugging Face Daily Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-29 08:00
+  - 标签: Research, Agent, Model Release
+  - 评分: 一手 86 / 热度 98 / 综合 87
+  - 摘要: Co-designing a resource-heavy reasoning system with a lightweight predictive evaluator can reduce execution costs by filtering interactions, with efficiency governed by the density of useful interactions.
+- [Wizard: Manipulate Any World in Real Time via Agentic Control](https://huggingface.co/papers/2610.40339)
+  - 公司: Research Community
+  - 产品: AI Research
+  - 来源: Hugging Face Daily Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-29 08:00
+  - 标签: Research, Agent, Multimodal, Model Release
+  - 评分: 一手 86 / 热度 93 / 综合 88
+  - 摘要: Wizard is an agentic game world model that uses structured motion proxies and adaptive masking to enable real-time, generalizable video generation with precise character control across diverse scenes.
+- [HiFOR: Hierarchical Foresight with Action-Guided World Grounding for Vision-Language-Action Model](https://huggingface.co/papers/2610.40373)
+  - 公司: Research Community
+  - 产品: AI Research
+  - 来源: Hugging Face Daily Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-29 08:00
+  - 标签: Research, Search, Multimodal, Model Release
+  - 评分: 一手 86 / 热度 81 / 综合 86
+  - 摘要: HiFOR improves robotic manipulation by hierarchically predicting future states and retrieving relevant future information to guide action generation.
+- [Apriel Voice 27B Preview: An Open Model for Speech, Reasoning, and Tool Use](https://huggingface.co/papers/2610.40738)
+  - 公司: Research Community
+  - 产品: AI Research
+  - 来源: Hugging Face Daily Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-29 08:00
+  - 标签: Research, Agent, Multimodal, Model Release
+  - 评分: 一手 86 / 热度 100 / 综合 89
+  - 摘要: Apriel Voice 27B Preview is an open speech-language model that integrates speech understanding, reasoning, and tool use within a shared backbone, achieving strong results on audio benchmarks through a two-stage training procedure with online distillation.
+- [CaPtain: A Pipeline for Post-Training Code-as-Policy Robot Agents](https://huggingface.co/papers/2610.40799)
+  - 公司: Research Community
+  - 产品: AI Research
+  - 来源: Hugging Face Daily Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-29 08:00
+  - 标签: Research, Agent, Coding, Multimodal
+  - 评分: 一手 86 / 热度 100 / 综合 89
+  - 摘要: CaPtain trains small open vision-language models via supervised fine-tuning and multi-turn reinforcement learning with a physical critic to perform robot manipulation through code, achieving strong results without frontier models or vision-language-action backbones.
+- [WorldBridge: Bridging Video and Action for Task Generalization in World Action Models](https://huggingface.co/papers/2610.40748)
+  - 公司: Research Community
+  - 产品: AI Research
+  - 来源: Hugging Face Daily Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-29 08:00
+  - 标签: Research, Multimodal, Model Release
+  - 评分: 一手 86 / 热度 87 / 综合 87
+  - 摘要: WorldBridge improves robot task generalization by combining video prediction with sparse action supervision via separate video and action experts, achieving state-of-the-art results across manipulation benchmarks.
+- [FrameForge: Harnessing Priors of Video Foundation Models for Unified Image Generation](https://huggingface.co/papers/2610.36545)
+  - 公司: Research Community
+  - 产品: AI Research
+  - 来源: Hugging Face Daily Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-27 08:00
+  - 标签: Research, Coding, Multimodal, Model Release
+  - 评分: 一手 86 / 热度 72 / 综合 80
+  - 摘要: FrameForge enables adaptive conditional image generation by modeling variable condition-target relationships through dynamic temporal experts and intermediate reasoning pathways in pretrained video models.
+- [CEPO: A General Framework for Improving Prompt Optimization in Multi-Agent Systems](https://huggingface.co/papers/2610.34722)
+  - 公司: Research Community
+  - 产品: AI Research
+  - 来源: Hugging Face Daily Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-26 08:00
+  - 标签: Research, Agent, Search
+  - 评分: 一手 86 / 热度 85 / 综合 80
+  - 摘要: CEPO improves multi-agent prompt optimization by separating shared coordination from agent-specific execution, boosting performance across benchmarks and scaling efficiently with more agents.
+- [R^2Orch: Recursive Self-Improvement for Agent Orchestration via Self-Play within a Skill-Internalization Loop](https://huggingface.co/papers/2610.22740)
+  - 公司: Research Community
+  - 产品: AI Research
+  - 来源: Hugging Face Daily Papers / Global
+  - 类型: Paper
+  - 发布时间: 2026-10-22 08:00
+  - 标签: Research, Agent, Coding
+  - 评分: 一手 86 / 热度 100 / 综合 85
+  - 摘要: R²Orch uses recursive self-play with learnable task selection and skill withdrawal to train orchestrators without hand-designed curricula, improving performance across reasoning and interactive tasks.
+- [FinHopper: A Progressive Multi-Hop Benchmark for Complex Financial Agents with Step-wise Evaluation](https://huggingface.co/papers/2610.26036)
+  - 公司: Research Community
+  - 产品: Finance Benchmarks
+  - 来源: Finance Benchmarks & Datasets (Papers) / Global
+  - 类型: Benchmark
+  - 发布时间: 2026-10-19 08:00
+  - 标签: Finance, Research, Agent, Search
+  - 评分: 一手 85 / 热度 100 / 综合 81
+  - 摘要: FinHopper evaluates multi-hop financial reasoning with typed intermediate constraints, revealing that current LLM agents struggle with deep reasoning despite search access.
+
+## OpenAI
+
+- [Fair use benefits everyone](https://openai.com/index/fair-use-benefits-everyone)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
   - 类型: Feature
-  - 发布时间: 2026-08-19 08:00
-  - 标签: Agent
-  - 评分: 一手 100 / 热度 46 / 综合 70
-  - 摘要: Text selection comments and preview: You can comment on selected text, and preview flows for markdown, SVG, LaTeX, and similar files are smoother.
-- [BYOK](https://agent.minimax.io/docs/changelog)
-  - 公司: MiniMax
-  - 产品: MiniMax Agent
-  - 来源: MiniMax Agent Changelog / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-19 08:00
+  - 发布时间: 2026-10-30 08:00
+  - 标签: Research
+  - 评分: 一手 81 / 热度 55 / 综合 78
+  - 摘要: OpenAI shares excerpts from court briefs by creators, academics, accessibility advocates, and legal experts, among others, on how fair use supports AI training and innovation.
+- [An updated Model Spec for more capable and beneficial AI](https://openai.com/index/updated-model-spec)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-30 01:00
+  - 标签: Model Release
+  - 评分: 一手 81 / 热度 57 / 综合 67
+  - 摘要: OpenAI’s updated Model Spec outlines five core values to guide more capable AI toward sound judgment, human agency, and faithfulness to human intent.
+- [How we detect frontier model misalignment](https://openai.com/index/how-we-detect-frontier-model-misalignment)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-29 17:00
   - 标签: Agent, Model Release
-  - 评分: 一手 100 / 热度 73 / 综合 78
-  - 摘要: BYOK: Configure Model ID, context window, max output tokens, and reasoning level in custom model settings.
-- [Plugin Marketplace](https://agent.minimax.io/docs/changelog)
-  - 公司: MiniMax
-  - 产品: MiniMax Agent
-  - 来源: MiniMax Agent Changelog / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-12 08:00
-  - 标签: Agent, Search
-  - 评分: 一手 100 / 热度 60 / 综合 75
-  - 摘要: Plugin Marketplace: Added a built-in plugin marketplace with initial plugins for financial data, company lookup, legal search, knowledge workflows, and Office work.
-- [Red Skill Search](https://agent.minimax.io/docs/changelog)
-  - 公司: MiniMax
-  - 产品: MiniMax Agent
-  - 来源: MiniMax Agent Changelog / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-12 08:00
-  - 标签: Agent, Search
-  - 评分: 一手 100 / 热度 60 / 综合 71
-  - 摘要: Red Skill Search: Added Red Skill search.
-- [Conversation Navigation](https://agent.minimax.io/docs/changelog)
-  - 公司: MiniMax
-  - 产品: MiniMax Agent
-  - 来源: MiniMax Agent Changelog / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-12 08:00
+  - 评分: 一手 81 / 热度 73 / 综合 71
+  - 摘要: OpenAI uses layered monitoring to detect frontier model misalignment and unauthorized agent behavior so responders can intervene before incidents escalate.
+- [OpenAI and ServiceNow expand partnership across enterprise workflows](https://openai.com/index/openai-servicenow-partnership-expansion)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-28 21:15
+  - 标签: Agent, Coding, Model Release, Enterprise
+  - 评分: 一手 81 / 热度 91.5 / 综合 76
+  - 摘要: OpenAI and ServiceNow expand their partnership to bring OpenAI models and agents into ServiceNow and ServiceNow workflows into ChatGPT and Codex.
+- [Legora is building the agentic operating system for legal work](https://openai.com/index/legora)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-28 17:30
+  - 标签: Agent, Coding, Model Release
+  - 评分: 一手 81 / 热度 78 / 综合 78
+  - 摘要: See how Legora uses OpenAI models, ChatGPT, and Codex to accelerate legal workflows, expand contract analysis, and free lawyers to focus on higher-value work.
+- [Retell uses OpenAI models to help power 100M monthly calls](https://openai.com/index/retell-ai)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-27 23:00
+  - 标签: Agent, Coding, Multimodal, Model Release
+  - 评分: 一手 81 / 热度 93 / 综合 82
+  - 摘要: GPT-6 Astra tops Retell’s voice agent benchmark, while Codex helps it reach a $1.
+- [OpenAI expands partnership with Oracle to bring its apps to ChatGPT](https://openai.com/index/oracle-apps-in-chatgpt)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-27 15:00
   - 标签: Agent
-  - 评分: 一手 100 / 热度 46 / 综合 74
-  - 摘要: Conversation Navigation: Long conversations now support quick jumps to target turns.
+  - 评分: 一手 81 / 热度 56 / 综合 66
+  - 摘要: OpenAI and Oracle are expanding their partnership to bring business applications and AI agents into ChatGPT and power new Oracle offerings.
+- [How Check Point accelerates vulnerability research with Daybreak](https://openai.com/index/check-point-daybreak)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-27 08:00
+  - 标签: Search
+  - 评分: 一手 81 / 热度 64 / 综合 69
+  - 摘要: With OpenAI Daybreak, Check Point speeds up the research behind new security protections, enabling its analysts to turn vulnerability intelligence into customer defenses faster.
+- [Working with academic communities to build scientific understanding](https://openai.com/index/building-scientific-understanding-with-academic-communities)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-26 22:30
+  - 标签: Model Release
+  - 评分: 一手 81 / 热度 67 / 综合 68
+  - 摘要: OpenAI shares model results on the Kakeya conjecture, Exponential Time Hypothesis, and quantum chromodynamics—and how researchers can verify and build on them.
+- [GPT-6.1 Sol helps CodeRabbit strengthen security across complex codebases](https://openai.com/index/gpt-6-1-sol-coderabbit-code-security)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-26 21:45
+  - 标签: Agent, Coding
+  - 评分: 一手 81 / 热度 71 / 综合 77
+  - 摘要: 1 Sol to investigate security risks across complex codebases.
+- [How Fanatics and OpenAI streamline the fan experience](https://openai.com/index/fanatics-streamline-fan-experience)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-26 15:00
+  - 标签: Open Source
+  - 评分: 一手 81 / 热度 45.5 / 综合 69
+  - 摘要: Fanatics uses OpenAI to help fans complete their game-day outfits with Shop the Look.
+- [How Ultrafast cut incident investigation from hours to minutes at OpenAI](https://openai.com/index/openai-cut-incident-investigation)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-26 15:00
+  - 标签: Agent, Coding
+  - 评分: 一手 81 / 热度 61 / 综合 76
+  - 摘要: See how OpenAI engineers use Codex Ultrafast to investigate incidents in minutes.
+- [Rapidly scaling online storage to serve over 1 billion ChatGPT users (Part II)](https://openai.com/index/scaling-storage-one-billion-users-part-two)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-24 01:00
+  - 标签: API
+  - 评分: 一手 81 / 热度 55 / 综合 69
+  - 摘要: Learn how OpenAI scaled Habitat with reliable multi-tenancy, global caching, and Azure Cosmos DB to deliver 12× faster reads for ChatGPT.
+- [Securing our frontier model training environment](https://openai.com/index/securing-our-frontier-model-training-environment)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-23 18:00
+  - 标签: Model Release, Enterprise
+  - 评分: 一手 81 / 热度 80.5 / 综合 74
+  - 摘要: OpenAI explains how we strengthened containment for frontier model training and evaluation, including offline environments and high-compute red-teaming.
+- [Anima helps clinics cut call waits by 75% with GPT-6 and GPT-Live](https://openai.com/index/anima)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-23 08:00
+  - 标签: Coding, Model Release, Enterprise
+  - 评分: 一手 81 / 热度 65.5 / 综合 66
+  - 摘要: Anima expands what care teams can do with OpenAI models, giving them more capacity to respond to patients.
+- [OpenAI and Poland’s NASK partner to advance AI safety and security](https://openai.com/index/openai-nask-ai-safety-security-partnership)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-23 08:00
+  - 标签: Search
+  - 评分: 一手 81 / 热度 64 / 综合 65
+  - 摘要: OpenAI and Poland’s NASK are partnering on AI safety, security, and technical research to strengthen safeguards and support a more resilient digital ecosystem.
+- [Bringing GPT-Rosalind to academic research labs](https://openai.com/index/introducing-the-rosalind-academic-plan)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-16 03:00
+  - 标签: Agent
+  - 评分: 一手 81 / 热度 66 / 综合 78
+  - 摘要: Introducing the Rosalind Academic Plan, offering eligible academic labs sponsored access to GPT-Rosalind and tools to advance life sciences research.
+- [Sullivan & Cromwell brings legal expertise into agreement review](https://openai.com/index/sullivan-cromwell)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-15 08:00
+  - 标签: Agent
+  - 评分: 一手 81 / 热度 56 / 综合 74
+  - 摘要: In collaboration with OpenAI, Sullivan & Cromwell developed Agreement Analyzer, an AI tool for identifying issues in a draft agreement.
+- [Amp puts AI agents to work beyond code with OpenAI models](https://openai.com/index/amp-beyond-coding)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Model
+  - 发布时间: 2026-10-14 20:00
+  - 标签: Agent, Coding, Model Release
+  - 评分: 一手 81 / 热度 78 / 综合 76
+  - 摘要: See how Amp pushes the frontier of what agents can do with GPT-6 Astra, Ultrafast, GPT-Live-1, and Sign in with ChatGPT.
+- [SentinelOne cuts malware analysis from weeks to hours](https://openai.com/index/sentinelone)
+  - 公司: OpenAI
+  - 产品: OpenAI / ChatGPT
+  - 来源: OpenAI Official News / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-14 20:00
+  - 标签: Model Release
+  - 评分: 一手 81 / 热度 47 / 综合 73
+  - 摘要: With OpenAI Daybreak, SentinelOne cuts weeks of malware analysis to hours, creating capacity to investigate more threats.
+
+## ByteDance
+
+- [模型下线公告](https://www.volcengine.com/docs/ark/model-deprecation-notice?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark
+  - 来源: Volcengine Ark Product Announcements / China
+  - 类型: Platform
+  - 发布时间: 2026-10-29 11:22
+  - 标签: API
+  - 评分: 一手 85 / 热度 45 / 综合 66
+  - 摘要: Doubao / Ark official announcement: 模型下线公告.
+- [模型发布公告](https://www.volcengine.com/docs/ark/model-release-announcement?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark
+  - 来源: Volcengine Ark Product Announcements / China
+  - 类型: Platform
+  - 发布时间: 2026-10-24 19:43
+  - 标签: API
+  - 评分: 一手 85 / 热度 45 / 综合 62
+  - 摘要: Doubao / Ark official announcement: 模型发布公告.
+- [API 兼容性升级公告](https://www.volcengine.com/docs/ark/api-schema-upgrade-notice?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark
+  - 来源: Volcengine Ark Product Announcements / China
+  - 类型: Platform
+  - 发布时间: 2026-10-22 19:38
+  - 标签: API
+  - 评分: 一手 85 / 热度 55 / 综合 68
+  - 摘要: Doubao / Ark official announcement: API 兼容性升级公告.
+- [方舟官方 SDK 升级公告](https://www.volcengine.com/docs/ark/ark-runtime-sdk-migration?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark
+  - 来源: Volcengine Ark Product Announcements / China
+  - 类型: Platform
+  - 发布时间: 2026-09-18 10:51
+  - 标签: API, Coding
+  - 评分: 一手 85 / 热度 50 / 综合 62
+  - 摘要: Doubao / Ark official announcement: 方舟官方 SDK 升级公告.
+- [方舟官方 SDK 升级公告](https://www.volcengine.com/docs/82379/2663773?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark Models
+  - 来源: Volcengine Ark Model Announcements / China
+  - 类型: Model
+  - 发布时间: 2026-09-09 14:25
+  - 标签: Model Release, Coding
+  - 评分: 一手 85 / 热度 62 / 综合 76
+  - 摘要: Doubao / Ark Models official announcement: 方舟官方 SDK 升级公告.
+- [API 兼容性升级公告](https://www.volcengine.com/docs/82379/2678892?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark Models
+  - 来源: Volcengine Ark Model Announcements / China
+  - 类型: Model
+  - 发布时间: 2026-09-08 20:56
+  - 标签: Model Release, API
+  - 评分: 一手 85 / 热度 72 / 综合 79
+  - 摘要: Doubao / Ark Models official announcement: API 兼容性升级公告.
+- [上下文缓存(Context API)（待下线）](https://www.volcengine.com/docs/ark/context-api?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark
+  - 来源: Volcengine Ark Product Announcements / China
+  - 类型: Platform
+  - 发布时间: 2026-08-24 22:03
+  - 标签: API
+  - 评分: 一手 85 / 热度 65 / 综合 69
+  - 摘要: Doubao / Ark official announcement: 上下文缓存(Context API)（待下线）.
+- [上下文缓存(Context API)（待下线）](https://www.volcengine.com/docs/82379/1396491?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark
+  - 来源: Volcengine Ark Product Announcements / China
+  - 类型: Platform
+  - 发布时间: 2026-08-24 22:03
+  - 标签: API
+  - 评分: 一手 85 / 热度 65 / 综合 69
+  - 摘要: Doubao / Ark official announcement: 上下文缓存(Context API)（待下线）.
+- [方舟售后支持范围](https://www.volcengine.com/docs/ark/ark-after-sales-support-scope?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark Models
+  - 来源: Volcengine Ark Model Announcements / China
+  - 类型: Model
+  - 发布时间: 2026-07-18 11:28
+  - 标签: Model Release
+  - 评分: 一手 85 / 热度 57 / 综合 56
+  - 摘要: Doubao / Ark Models official announcement: 方舟售后支持范围.
+- [方舟售后支持范围](https://www.volcengine.com/docs/82379/2597514?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark Models
+  - 来源: Volcengine Ark Model Announcements / China
+  - 类型: Model
+  - 发布时间: 2026-07-18 11:28
+  - 标签: Model Release
+  - 评分: 一手 85 / 热度 57 / 综合 60
+  - 摘要: Doubao / Ark Models official announcement: 方舟售后支持范围.
+- [火山方舟 SDK V1/V2下线公告及迁移指引](https://www.volcengine.com/docs/ark/sdk-v1-v2?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark
+  - 来源: Volcengine Ark Product Announcements / China
+  - 类型: Platform
+  - 发布时间: 2026-07-07 18:03
+  - 标签: API, Coding
+  - 评分: 一手 85 / 热度 50 / 综合 58
+  - 摘要: Doubao / Ark official announcement: 火山方舟 SDK V1/V2下线公告及迁移指引.
+- [火山方舟 SDK V1/V2下线公告及迁移指引](https://www.volcengine.com/docs/82379/1355331?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark Models
+  - 来源: Volcengine Ark Model Announcements / China
+  - 类型: Model
+  - 发布时间: 2026-07-07 18:03
+  - 标签: Model Release, Coding
+  - 评分: 一手 85 / 热度 62 / 综合 65
+  - 摘要: Doubao / Ark Models official announcement: 火山方舟 SDK V1/V2下线公告及迁移指引.
+- [高代码 SDK Arkitect 正式发布](https://www.volcengine.com/docs/ark/sdk-arkitect?lang=zh)
+  - 公司: ByteDance
+  - 产品: Doubao / Ark Models
+  - 来源: Volcengine Ark Model Announcements / China
+  - 类型: Model
+  - 发布时间: 2026-01-16 15:30
+  - 标签: Model Release, Coding
+  - 评分: 一手 85 / 热度 62 / 综合 61
+  - 摘要: Doubao / Ark Models official announcement: 高代码 SDK Arkitect 正式发布.
 
 ## Anthropic
 
-- [In Python SDK 1.2.0, TypeScript SDK 0.122.0, Go SDK 1.68.0, Java SDK 2.59.0, Ruby SDK 1.67.0, and C# SDK 12.44.0, client](https://docs.anthropic.com/en/release-notes/api)
+- [We’ve launched the Usage and Cost Analytics API in beta with the analytics-usage-cost-2026-08-24 beta header.](https://docs.anthropic.com/en/release-notes/api)
+  - 公司: Anthropic
+  - 产品: Claude API
+  - 来源: Anthropic API Release Notes / Global
+  - 类型: Model
+  - 发布时间: 2026-10-29 00:00
+  - 标签: API, Model Release, Enterprise
+  - 评分: 一手 100 / 热度 85.5 / 综合 92
+  - 摘要: We’ve launched the Usage and Cost Analytics API in beta with the analytics-usage-cost-2026-08-24 beta header.
+- [The Usage and Cost API is now a legacy API, and so are the usage_report , cost_report , user_usage_report , and user_cos](https://docs.anthropic.com/en/release-notes/api)
   - 公司: Anthropic
   - 产品: Claude API
   - 来源: Anthropic API Release Notes / Global
   - 类型: Feature
-  - 发布时间: 2026-08-27 00:00
+  - 发布时间: 2026-10-29 00:00
+  - 标签: API, Enterprise
+  - 评分: 一手 100 / 热度 68.5 / 综合 87
+  - 摘要: The Usage and Cost API is now a legacy API, and so are the usage_report , cost_report , user_usage_report , and user_cost_report endpoints of the Claude Enterprise Analytics API.
+- [We’ve raised the maximum request size for the Messages API and the Token Counting API from 32 MB to 128 MB on the first-](https://docs.anthropic.com/en/release-notes/api)
+  - 公司: Anthropic
+  - 产品: Claude API
+  - 来源: Anthropic API Release Notes / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-28 00:00
+  - 标签: API
+  - 评分: 一手 100 / 热度 55 / 综合 77
+  - 摘要: We’ve raised the maximum request size for the Messages API and the Token Counting API from 32 MB to 128 MB on the first-party Claude API.
+- [The Claude Tag API is available in beta for Claude Enterprise organizations with the experimental-claude-tag-2026-10-21 ](https://docs.anthropic.com/en/release-notes/api)
+  - 公司: Anthropic
+  - 产品: Claude API
+  - 来源: Anthropic API Release Notes / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-23 00:00
+  - 标签: API, Enterprise
+  - 评分: 一手 100 / 热度 68.5 / 综合 85
+  - 摘要: The Claude Tag API is available in beta for Claude Enterprise organizations with the experimental-claude-tag-2026-10-21 beta header.
+- [We’ve launched Claude Models on Google Cloud (Anthropic managed) , the Claude API operated by Anthropic and reached thro](https://docs.anthropic.com/en/release-notes/api)
+  - 公司: Anthropic
+  - 产品: Claude API
+  - 来源: Anthropic API Release Notes / Global
+  - 类型: Model
+  - 发布时间: 2026-10-22 00:00
+  - 标签: API, Model Release
+  - 评分: 一手 100 / 热度 82 / 综合 87
+  - 摘要: We’ve launched Claude Models on Google Cloud (Anthropic managed) , the Claude API operated by Anthropic and reached through your Google Cloud project.
+- [Fast mode is available for Claude Opus 5.5 on Claude Models on Google Cloud (Anthropic managed).](https://docs.anthropic.com/en/release-notes/api)
+  - 公司: Anthropic
+  - 产品: Claude API
+  - 来源: Anthropic API Release Notes / Global
+  - 类型: Model
+  - 发布时间: 2026-10-22 00:00
+  - 标签: API, Model Release
+  - 评分: 一手 100 / 热度 62 / 综合 71
+  - 摘要: Fast mode is available for Claude Opus 5.
+- [We’ve released API version 2026-10-21 .](https://docs.anthropic.com/en/release-notes/api)
+  - 公司: Anthropic
+  - 产品: Claude API
+  - 来源: Anthropic API Release Notes / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-21 00:00
+  - 标签: API, Model Release
+  - 评分: 一手 100 / 热度 62 / 综合 83
+  - 摘要: We’ve released API version 2026-10-21.
+- [We’ve released new versions of the client SDKs and the ant CLI that send API version 2026-10-21 by default: Python SDK 2](https://docs.anthropic.com/en/release-notes/api)
+  - 公司: Anthropic
+  - 产品: Claude API
+  - 来源: Anthropic API Release Notes / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-21 00:00
   - 标签: API, Coding, Model Release
-  - 评分: 一手 100 / 热度 67 / 综合 87
-  - 摘要: skills no longer send the files-api-2025-04-14 and skills-2025-10-02 beta headers and return the same shapes as client.
-- [You can now create personal keys and service account keys in the Claude Console.](https://docs.anthropic.com/en/release-notes/api)
+  - 评分: 一手 100 / 热度 67 / 综合 85
+  - 摘要: We’ve released new versions of the client SDKs and the ant CLI that send API version 2026-10-21 by default: Python SDK 2.
+- [The new SDK and CLI versions also have breaking changes that don’t depend on the API version, and they are licensed unde](https://docs.anthropic.com/en/release-notes/api)
   - 公司: Anthropic
   - 产品: Claude API
   - 来源: Anthropic API Release Notes / Global
   - 类型: Feature
-  - 发布时间: 2026-08-27 00:00
+  - 发布时间: 2026-10-21 00:00
+  - 标签: API, Coding, Model Release
+  - 评分: 一手 100 / 热度 67 / 综合 81
+  - 摘要: The new SDK and CLI versions also have breaking changes that don’t depend on the API version, and they are licensed under Apache 2.
+- [Inference hooks are out of beta for Claude Enterprise organizations.](https://docs.anthropic.com/en/release-notes/api)
+  - 公司: Anthropic
+  - 产品: Claude API
+  - 来源: Anthropic API Release Notes / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-20 00:00
   - 标签: API, Enterprise
-  - 评分: 一手 100 / 热度 58.5 / 综合 86
-  - 摘要: You can now create personal keys and service account keys in the Claude Console.
-- [The Compliance API session endpoints are out of beta for Cowork and Claude Code sessions.](https://docs.anthropic.com/en/release-notes/api)
+  - 评分: 一手 100 / 热度 58.5 / 综合 77
+  - 摘要: Inference hooks are out of beta for Claude Enterprise organizations.
+- [We’ve launched user profiles , so you can tell Anthropic which of your end customers each API request is for.](https://docs.anthropic.com/en/release-notes/api)
   - 公司: Anthropic
   - 产品: Claude API
   - 来源: Anthropic API Release Notes / Global
   - 类型: Feature
-  - 发布时间: 2026-08-26 00:00
-  - 标签: API, Coding, Enterprise
-  - 评分: 一手 100 / 热度 63.5 / 综合 83
-  - 摘要: The Compliance API session endpoints are out of beta for Cowork and Claude Code sessions.
-- [The Compliance API local session endpoints now also return transcripts of Claude Science sessions ( product_surface valu](https://docs.anthropic.com/en/release-notes/api)
+  - 发布时间: 2026-10-20 00:00
+  - 标签: API, Coding
+  - 评分: 一手 100 / 热度 60 / 综合 84
+  - 摘要: We’ve launched user profiles , so you can tell Anthropic which of your end customers each API request is for.
+- [We’ve added organization webhooks to the Admin API , in beta with the webhooks-2026-10-07 beta header.](https://docs.anthropic.com/en/release-notes/api)
   - 公司: Anthropic
   - 产品: Claude API
   - 来源: Anthropic API Release Notes / Global
   - 类型: Feature
-  - 发布时间: 2026-08-26 00:00
+  - 发布时间: 2026-10-20 00:00
   - 标签: API, Enterprise
-  - 评分: 一手 100 / 热度 78.5 / 综合 89
-  - 摘要: The Compliance API local session endpoints now also return transcripts of Claude Science sessions ( product_surface value claude_science ) and Claude for Microsoft 365 sessions in Excel, PowerPoint, Word, and Outlook ( product_surface values beginning with office_agents ), in beta for Claude Enterprise organizations, with your existing Compliance Access Key and the read:compliance_user_data scope.
-- [The Admin API is now available in the ant CLI and the Python, TypeScript, C#, Go, Java, PHP, and Ruby SDKs under client.](https://docs.anthropic.com/en/release-notes/api)
+  - 评分: 一手 100 / 热度 58.5 / 综合 82
+  - 摘要: We’ve added organization webhooks to the Admin API , in beta with the webhooks-2026-10-07 beta header.
+- [Organization admins can now turn off web fetch for their organization on the Capabilities page of the Claude Console.](https://docs.anthropic.com/en/release-notes/api)
   - 公司: Anthropic
   - 产品: Claude API
   - 来源: Anthropic API Release Notes / Global
   - 类型: Feature
-  - 发布时间: 2026-08-26 00:00
-  - 标签: API, Coding, Enterprise
-  - 评分: 一手 100 / 热度 73.5 / 综合 90
-  - 摘要: The Admin API is now available in the ant CLI and the Python, TypeScript, C#, Go, Java, PHP, and Ruby SDKs under client.
-- [We've released v1.0 of the Python SDK .](https://docs.anthropic.com/en/release-notes/api)
+  - 发布时间: 2026-10-20 00:00
+  - 标签: API, Agent, Enterprise
+  - 评分: 一手 100 / 热度 84.5 / 综合 85
+  - 摘要: Organization admins can now turn off web fetch for their organization on the Capabilities page of the Claude Console.
+- [In Claude Managed Agents, the web_fetch tool now follows your organization’s web fetch domain restrictions set on the Ca](https://docs.anthropic.com/en/release-notes/api)
   - 公司: Anthropic
   - 产品: Claude API
   - 来源: Anthropic API Release Notes / Global
-  - 类型: Deprecation
-  - 发布时间: 2026-08-20 00:00
-  - 标签: API, Agent, Coding, Model Release
-  - 评分: 一手 100 / 热度 83 / 综合 87
-  - 摘要: The SDK's HTTP layer moves from httpx to httpx2 , a maintained, API-compatible fork: build custom http_client , Timeout , and transport objects from httpx2 (the DefaultHttpxClient helpers are unchanged), and call httpx2.
-- [The computer use and browser use toolsets ( computer_toolset_20260801 and browser_toolset_20260801 ) are now available o](https://docs.anthropic.com/en/release-notes/api)
+  - 类型: Feature
+  - 发布时间: 2026-10-20 00:00
+  - 标签: API, Agent, Search
+  - 评分: 一手 100 / 热度 85 / 综合 81
+  - 摘要: In Claude Managed Agents, the web_fetch tool now follows your organization’s web fetch domain restrictions set on the Capabilities page of the Claude Console.
+- [In Claude Managed Agents, sessions follow your organization’s web search settings on the Capabilities page of the Claude](https://docs.anthropic.com/en/release-notes/api)
+  - 公司: Anthropic
+  - 产品: Claude API
+  - 来源: Anthropic API Release Notes / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-20 00:00
+  - 标签: API, Agent, Search
+  - 评分: 一手 100 / 热度 85 / 综合 81
+  - 摘要: In Claude Managed Agents, sessions follow your organization’s web search settings on the Capabilities page of the Claude Console: the Allow web search setting since October 6, and its web search domain restrictions since October 14.
+- [We’ve added capabilities.thinking.types.between_tools to the Models API .](https://docs.anthropic.com/en/release-notes/api)
   - 公司: Anthropic
   - 产品: Claude API
   - 来源: Anthropic API Release Notes / Global
   - 类型: Model
-  - 发布时间: 2026-08-20 00:00
+  - 发布时间: 2026-10-15 00:00
   - 标签: API, Agent, Model Release
-  - 评分: 一手 100 / 热度 78 / 综合 80
-  - 摘要: The computer use and browser use toolsets ( computer_toolset_20260801 and browser_toolset_20260801 ) are now available on Google Cloud for Claude Fable 5, Claude Mythos 5, Claude Opus 5, Claude Sonnet 5, and Claude Opus 4.
-- [The computer use tool is out of beta on the Claude API as the computer_toolset_20260801 toolset: no beta header, batch a](https://docs.anthropic.com/en/release-notes/api)
+  - 评分: 一手 100 / 热度 88 / 综合 82
+  - 摘要: between_tools to the Models API.
+- [The Compliance API now returns the text each organization member saved as Instructions for Claude in claude.ai and as Gl](https://docs.anthropic.com/en/release-notes/api)
   - 公司: Anthropic
   - 产品: Claude API
   - 来源: Anthropic API Release Notes / Global
   - 类型: Feature
-  - 发布时间: 2026-08-19 00:00
-  - 标签: API, Agent, Model Release
-  - 评分: 一手 100 / 热度 78 / 综合 83
-  - 摘要: The computer use tool is out of beta on the Claude API as the computer_toolset_20260801 toolset: no beta header, batch actions (several actions in one turn), zoom enabled by default, and per-member configuration through configs.
-- [We've launched the browser use tool ( browser_toolset_20260801 ), a client toolset for driving a browser that your appli](https://docs.anthropic.com/en/release-notes/api)
+  - 发布时间: 2026-10-15 00:00
+  - 标签: API, Enterprise
+  - 评分: 一手 100 / 热度 68.5 / 综合 90
+  - 摘要: The Compliance API now returns the text each organization member saved as Instructions for Claude in claude.
+- [Fast mode is out of research preview for Claude Opus 5.5, and you no longer need to request access.](https://docs.anthropic.com/en/release-notes/api)
+  - 公司: Anthropic
+  - 产品: Claude API
+  - 来源: Anthropic API Release Notes / Global
+  - 类型: Model
+  - 发布时间: 2026-10-15 00:00
+  - 标签: API, Model Release
+  - 评分: 一手 100 / 热度 72 / 综合 85
+  - 摘要: Fast mode is out of research preview for Claude Opus 5.
+- [We've launched OpenTelemetry export in beta, so you can trace Messages API requests and Claude Managed Agents sessions i](https://docs.anthropic.com/en/release-notes/api)
   - 公司: Anthropic
   - 产品: Claude API
   - 来源: Anthropic API Release Notes / Global
   - 类型: Feature
-  - 发布时间: 2026-08-19 00:00
+  - 发布时间: 2026-10-14 00:00
   - 标签: API, Agent, Coding
-  - 评分: 一手 100 / 热度 66 / 综合 78
-  - 摘要: We've launched the browser use tool ( browser_toolset_20260801 ), a client toolset for driving a browser that your application hosts.
-- [Both toolsets are available for Claude Fable 5, Claude Mythos 5, Claude Opus 5, Claude Sonnet 5, and Claude Opus 4.8 on ](https://docs.anthropic.com/en/release-notes/api)
-  - 公司: Anthropic
-  - 产品: Claude API
-  - 来源: Anthropic API Release Notes / Global
-  - 类型: Model
-  - 发布时间: 2026-08-19 00:00
-  - 标签: API, Agent, Model Release
-  - 评分: 一手 100 / 热度 78 / 综合 80
-  - 摘要: Both toolsets are available for Claude Fable 5, Claude Mythos 5, Claude Opus 5, Claude Sonnet 5, and Claude Opus 4.
-- [The Files API is out of beta on the Claude API.](https://docs.anthropic.com/en/release-notes/api)
+  - 评分: 一手 100 / 热度 76 / 综合 93
+  - 摘要: We've launched OpenTelemetry export in beta, so you can trace Messages API requests and Claude Managed Agents sessions in your observability backend.
+- [Claude Managed Agents scheduled deployments are now available on Claude Platform on AWS .](https://docs.anthropic.com/en/release-notes/api)
   - 公司: Anthropic
   - 产品: Claude API
   - 来源: Anthropic API Release Notes / Global
   - 类型: Feature
-  - 发布时间: 2026-08-19 00:00
-  - 标签: API
-  - 评分: 一手 100 / 热度 55 / 综合 75
-  - 摘要: The Files API is out of beta on the Claude API.
-- [Agent Skills and the Skills API ( /v1/skills ) are out of beta on the Claude API.](https://docs.anthropic.com/en/release-notes/api)
-  - 公司: Anthropic
-  - 产品: Claude API
-  - 来源: Anthropic API Release Notes / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-19 00:00
+  - 发布时间: 2026-10-14 00:00
   - 标签: API, Agent
-  - 评分: 一手 100 / 热度 71 / 综合 80
-  - 摘要: Agent Skills and the Skills API ( /v1/skills ) are out of beta on the Claude API.
-- [The Admin API user-management endpoints for Claude Enterprise (claude.ai) organizations (members, invites, groups, and c](https://docs.anthropic.com/en/release-notes/api)
-  - 公司: Anthropic
-  - 产品: Claude API
-  - 来源: Anthropic API Release Notes / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-19 00:00
-  - 标签: API, Enterprise
-  - 评分: 一手 100 / 热度 68.5 / 综合 83
-  - 摘要: The Admin API user-management endpoints for Claude Enterprise (claude.
-- [You can now restrict which sites a Claude Managed Agents agent's web_search and web_fetch tools can reach.](https://docs.anthropic.com/en/release-notes/api)
-  - 公司: Anthropic
-  - 产品: Claude API
-  - 来源: Anthropic API Release Notes / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-19 00:00
-  - 标签: API, Agent, Coding, Search
-  - 评分: 一手 100 / 热度 90 / 综合 80
-  - 摘要: You can now restrict which sites a Claude Managed Agents agent's web_search and web_fetch tools can reach.
-- [Claude Managed Agents sessions that run in a self-hosted sandbox can now attach memory stores .](https://docs.anthropic.com/en/release-notes/api)
-  - 公司: Anthropic
-  - 产品: Claude API
-  - 来源: Anthropic API Release Notes / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-19 00:00
-  - 标签: API, Agent, Coding
-  - 评分: 一手 100 / 热度 66 / 综合 76
-  - 摘要: Claude Managed Agents sessions that run in a self-hosted sandbox can now attach memory stores.
-- [The session viewer in the Claude Console has been redesigned with a timeline minimap, a transcript grouped by model requ](https://docs.anthropic.com/en/release-notes/api)
-  - 公司: Anthropic
-  - 产品: Claude API
-  - 来源: Anthropic API Release Notes / Global
-  - 类型: Model
-  - 发布时间: 2026-08-19 00:00
-  - 标签: API, Agent, Model Release
-  - 评分: 一手 100 / 热度 78 / 综合 76
-  - 摘要: The session viewer in the Claude Console has been redesigned with a timeline minimap, a transcript grouped by model request, and an Inspector panel for session details and cost, raw events, per-tool statistics, mounted resources, and per-thread activity.
-- [Workbench is now playground in the Claude Console.](https://docs.anthropic.com/en/release-notes/api)
-  - 公司: Anthropic
-  - 产品: Claude API
-  - 来源: Anthropic API Release Notes / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-18 00:00
-  - 标签: API, Coding, Search
-  - 评分: 一手 100 / 热度 74 / 综合 86
-  - 摘要: Workbench is now playground in the Claude Console.
-- [Workbench is now Playground in the Claude Console.](https://docs.anthropic.com/en/release-notes/api)
-  - 公司: Anthropic
-  - 产品: Claude API
-  - 来源: Anthropic API Release Notes / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-18 00:00
-  - 标签: API, Coding, Search
-  - 评分: 一手 100 / 热度 74 / 综合 90
-  - 摘要: Workbench is now Playground in the Claude Console.
-- [The Compliance API now returns transcripts of Cowork and Claude Code sessions that run on your users' machines, in beta ](https://docs.anthropic.com/en/release-notes/api)
-  - 公司: Anthropic
-  - 产品: Claude API
-  - 来源: Anthropic API Release Notes / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-11 00:00
-  - 标签: API, Coding, Enterprise
-  - 评分: 一手 100 / 热度 73.5 / 综合 86
-  - 摘要: The Compliance API now returns transcripts of Cowork and Claude Code sessions that run on your users' machines, in beta for Claude Enterprise organizations.
-- [We've added the anthropic-workspace-id response header to the Claude API.](https://docs.anthropic.com/en/release-notes/api)
-  - 公司: Anthropic
-  - 产品: Claude API
-  - 来源: Anthropic API Release Notes / Global
-  - 类型: Feature
-  - 发布时间: 2026-08-11 00:00
-  - 标签: API
-  - 评分: 一手 100 / 热度 55 / 综合 78
-  - 摘要: We've added the anthropic-workspace-id response header to the Claude API.
+  - 评分: 一手 100 / 热度 71 / 综合 82
+  - 摘要: Claude Managed Agents scheduled deployments are now available on Claude Platform on AWS.
+
+## Hugging Face Hub
+
+- [FinzData/macro-financial-conditions](https://huggingface.co/datasets/FinzData/macro-financial-conditions)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-10-25 17:32
+  - 标签: Finance, Open Source
+  - 评分: 一手 80 / 热度 60.5 / 综合 69
+  - 摘要: US macro data: Financial Conditions (39 series) 39 financial conditions series from US government sources, cleaned into one consistent format and ready for pandas.
+- [EnvLoop/financial-decision-bench](https://huggingface.co/datasets/EnvLoop/financial-decision-bench)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Benchmark
+  - 发布时间: 2026-10-21 23:44
+  - 标签: Finance, Open Source, Model Release
+  - 评分: 一手 80 / 热度 77.5 / 综合 78
+  - 摘要: EnvLoop Financial Decision Bench A multilingual, source-grounded collection of financial decision tasks with explicit evidence, constraints, choice labels and provenance.
+- [alea-institute/alea-xbrl-finance](https://huggingface.co/datasets/alea-institute/alea-xbrl-finance)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-10-20 20:52
+  - 标签: Finance, Open Source
+  - 评分: 一手 80 / 热度 50.5 / 综合 62
+  - 摘要: ALEA XBRL financial tables Financial-statement tasks over real SEC filing tables: extract a value for a row and period (with the table's scale applied), year-over-year dollar and percent change, gross/operating/net margin, the balance-sheet identity, and multi-year compound growth; plus synthetic loan amortization, day-count and present/future value problems.
+- [ya9919/s2-mas-synthetic-finance-examples](https://huggingface.co/datasets/ya9919/s2-mas-synthetic-finance-examples)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-10-20 04:48
+  - 标签: Finance, Open Source, Model Release
+  - 评分: 一手 80 / 热度 67.5 / 综合 69
+  - 摘要: S²-MAS Synthetic Financial Scenario Examples 20 independently generated synthetic household states × eight original financial scenarios × two conditions = 320 English decision-input examples.
+- [gitmoney313/financial-reasoning-cot-r1](https://huggingface.co/datasets/gitmoney313/financial-reasoning-cot-r1)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-10-19 12:31
+  - 标签: Finance, Open Source, Model Release
+  - 评分: 一手 80 / 热度 77.5 / 综合 73
+  - 摘要: 📈 Financial Reasoning CoT R1 (gitmoney313/financial-reasoning-cot-r1) A high-tier, specialized quantitative finance and market strategy dataset with DeepSeek-R1 style step-by-step.
+- [HarshitKZ/uk-company-financials-2019-2025](https://huggingface.co/datasets/HarshitKZ/uk-company-financials-2019-2025)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-10-17 18:22
+  - 标签: Finance, Open Source, Agent, Coding
+  - 评分: 一手 80 / 热度 91.5 / 综合 82
+  - 摘要: UK Company Financials 2019–2025: 2M Companies: findings, method and data card UK company financials dataset: 3.
+- [fliarbi/european-company-financials](https://huggingface.co/datasets/fliarbi/european-company-financials)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-10-17 14:18
+  - 标签: Finance, Open Source, Agent, Model Release
+  - 评分: 一手 80 / 热度 93.5 / 综合 82
+  - 摘要: European Company Financials 2019–2025: findings, method and data card Fliar Research · released October 2026 · licence CC BY-NC 4.
+- [nvidia/Nemotron-SFT-Finance-Document-Grounded-Reasoning-v1](https://huggingface.co/datasets/nvidia/Nemotron-SFT-Finance-Document-Grounded-Reasoning-v1)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-10-15 06:46
+  - 标签: Finance, Open Source, Model Release
+  - 评分: 一手 80 / 热度 87.5 / 综合 82
+  - 摘要: Dataset Description: This dataset is designed to improve a model's understanding and reasoning over real financial filings (SEC 10-K, 10-Q, and 8-K filings from S&P 500 companies, 2017–2024).
+- [nvidia/Nemotron-SFT-Agentic-Finance-v1](https://huggingface.co/datasets/nvidia/Nemotron-SFT-Agentic-Finance-v1)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-10-15 02:54
+  - 标签: Finance, Open Source, Agent, Model Release
+  - 评分: 一手 80 / 热度 100 / 综合 83
+  - 摘要: Dataset Description: This dataset contains 7,878 multi-turn tool-calling examples for training financial reasoning agents.
+- [varadsrivastava/financial-chart-ocr](https://huggingface.co/datasets/varadsrivastava/financial-chart-ocr)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Benchmark
+  - 发布时间: 2026-10-12 05:04
+  - 标签: Finance, Open Source, Multimodal, Model Release
+  - 评分: 一手 80 / 热度 72.5 / 综合 74
+  - 摘要: Financial Chart OCR Financial charts paired with gold markdown tables, for chart-to-table extraction and for deriving chart question-answering supervision.
+- [FinzData/sec-financial-statements](https://huggingface.co/datasets/FinzData/sec-financial-statements)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-10-12 02:45
+  - 标签: Finance, Open Source
+  - 评分: 一手 80 / 热度 50.5 / 综合 62
+  - 摘要: US Company Financial Statements from SEC XBRL (annual, last 12 months) Standardised annual income statement, balance sheet and cash-flow lines for 5,392 US-listed companies, fiscal years ending in the last 12 months (5,433 company-years): revenue, gross profit, operating income, net income, EPS, cash, assets, liabilities, equity, operating cash flow, capex, dividends and buybacks.
+- [Hyukkyu/train-financial-qa-10k](https://huggingface.co/datasets/Hyukkyu/train-financial-qa-10k)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-10-02 11:55
+  - 标签: Finance, Open Source, Coding, Search
+  - 评分: 一手 80 / 热度 79.5 / 综合 76
+  - 摘要: Financial QA 10-K — Training, unified schema A seeded sample of virattt/financial-qa-10K, made into retrieval training pairs and reshaped into the strict schema shared by every dataset in this collection.
+- [secondstate/finance-agents-benchmark-traces](https://huggingface.co/datasets/secondstate/finance-agents-benchmark-traces)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Benchmark
+  - 发布时间: 2026-09-28 07:23
+  - 标签: Finance, Open Source, Agent, Model Release
+  - 评分: 一手 80 / 热度 100 / 综合 79
+  - 摘要: FAB — Agent Traces and Grading 600 completed agent runs: four models × 50 tasks × three trials.
+- [rodriguescarson/adaption-financial-qa-with-tables-aug](https://huggingface.co/datasets/rodriguescarson/adaption-financial-qa-with-tables-aug)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-09-26 13:18
+  - 标签: Finance, Open Source
+  - 评分: 一手 80 / 热度 50.5 / 综合 62
+  - 摘要: Financial Filing QA with Reasoning (Augmented) Numerical questions over company-filing tables and text, answered with a worked reasoning path.
+- [rodriguescarson/adaption-financial-qa-with-tables](https://huggingface.co/datasets/rodriguescarson/adaption-financial-qa-with-tables)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-09-26 13:02
+  - 标签: Finance, Open Source
+  - 评分: 一手 80 / 热度 50.5 / 综合 62
+  - 摘要: Financial Filing QA with Reasoning (Augmented) Numerical questions over company-filing tables and text, answered with a worked reasoning path.
+- [surgeai/DAYJOB-finance](https://huggingface.co/datasets/surgeai/DAYJOB-finance)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Benchmark
+  - 发布时间: 2026-09-26 04:10
+  - 标签: Finance, Open Source, Agent, Search
+  - 评分: 一手 80 / 热度 100 / 综合 77
+  - 摘要: DAYJOB Overview DAYJOB is a benchmark family created by Surge AI designed around rich knowledge work from everyday enterprise: short, realistic workplace requests that require professional judgment, large working environments that require exploration, and much more for agents to figure out.
+- [heitorrosa/financial-sentiment-pt](https://huggingface.co/datasets/heitorrosa/financial-sentiment-pt)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Benchmark
+  - 发布时间: 2026-09-26 02:00
+  - 标签: Finance, Open Source, Coding, Model Release
+  - 评分: 一手 80 / 热度 82.5 / 综合 80
+  - 摘要: Financial Sentiments (PT-BR) A dataset containing ~63k rows of translated Financial Sentiment data in Portuguese.
+- [Dissei-Data/Dissei-Financial-Judgment](https://huggingface.co/datasets/Dissei-Data/Dissei-Financial-Judgment)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-09-26 00:33
+  - 标签: Finance, Open Source
+  - 评分: 一手 80 / 热度 60.5 / 综合 69
+  - 摘要: Dissei Financial Judgment — Full Evaluation Package Harbor · · Website · Dissei explores financial reasoning and analysis behind institutional investment and credit decisions: interpreting evidence, weighing trade-offs and reaching well-supported conclusions.
+- [cheruvo/financial-news-sentiment](https://huggingface.co/datasets/cheruvo/financial-news-sentiment)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Dataset
+  - 发布时间: 2026-09-21 01:15
+  - 标签: Finance, Open Source
+  - 评分: 一手 80 / 热度 50.5 / 综合 62
+  - 摘要: Cheruvo Financial News Sentiment 25,548 financial news headlines from around the world, matched to 51 stocks and cryptocurrencies and scored from −1 to +1 from an investor's point of view.
+- [MarkrAI/korfinvdr-financial_report](https://huggingface.co/datasets/MarkrAI/korfinvdr-financial_report)
+  - 公司: Hugging Face Hub
+  - 产品: Finance Datasets
+  - 来源: Finance Datasets (Hugging Face Hub) / Global
+  - 类型: Benchmark
+  - 发布时间: 2026-09-16 13:12
+  - 标签: Finance, Open Source, Search
+  - 评分: 一手 80 / 热度 74.5 / 综合 73
+  - 摘要: KorFinVDR: Financial Report This dataset, financial_report, is a corpus of Bank of Korea financial stability reports for Korean visual document retrieval and complex-document question answering.
 
 ## DeepSeek
 
+- [Opening up the in-house search API ​](https://api-docs.deepseek.com/updates/)
+  - 公司: DeepSeek
+  - 产品: DeepSeek API
+  - 来源: DeepSeek API Change Log / Global
+  - 类型: Feature
+  - 发布时间: 2026-10-17 08:00
+  - 标签: API, Search, Model Release
+  - 评分: 一手 85 / 热度 100 / 综合 85
+  - 摘要: DeepSeek's web and API search capabilities are powered by our in-house DeepSeek search engine, which reliably handles hundreds of millions of search requests from around the world every day.
+- [DeepSeek-V4.1-Flash Release ​](https://api-docs.deepseek.com/updates/)
+  - 公司: DeepSeek
+  - 产品: DeepSeek API
+  - 来源: DeepSeek API Change Log / Global
+  - 类型: Model
+  - 发布时间: 2026-09-10 08:00
+  - 标签: API, Multimodal, Model Release
+  - 评分: 一手 85 / 热度 77 / 综合 71
+  - 摘要: Today, we officially release the DeepSeek-V4.
 - [DeepSeek-V4-Flash-Vision-Exp Release ​](https://api-docs.deepseek.com/updates/)
   - 公司: DeepSeek
   - 产品: DeepSeek API
@@ -595,7 +1216,7 @@
   - 类型: Model
   - 发布时间: 2026-08-21 08:00
   - 标签: API, Coding, Multimodal, Model Release
-  - 评分: 一手 85 / 热度 92 / 综合 81
+  - 评分: 一手 85 / 热度 92 / 综合 77
   - 摘要: Today, the new multimodal vision understanding model DeepSeek-V4-Flash-Vision-Exp is now available on the DeepSeek API platform.
 - [DeepSeek-V4-Pro Update ​](https://api-docs.deepseek.com/updates/)
   - 公司: DeepSeek
@@ -604,7 +1225,7 @@
   - 类型: Model
   - 发布时间: 2026-08-13 08:00
   - 标签: API, Agent, Model Release
-  - 评分: 一手 85 / 热度 98 / 综合 83
+  - 评分: 一手 85 / 热度 98 / 综合 79
   - 摘要: The GA release of DeepSeek-V4-Pro has been rolled out on the APP, Web, and API.
 - [DeepSeek-V4-Flash Update ​](https://api-docs.deepseek.com/updates/)
   - 公司: DeepSeek
@@ -613,7 +1234,7 @@
   - 类型: Model
   - 发布时间: 2026-07-31 08:00
   - 标签: API, Coding, Model Release
-  - 评分: 一手 85 / 热度 77 / 综合 73
+  - 评分: 一手 85 / 热度 77 / 综合 69
   - 摘要: The official release of the DeepSeek-V4-Flash API is now in public beta.
 - [DeepSeek-V4 ​](https://api-docs.deepseek.com/updates/)
   - 公司: DeepSeek
@@ -624,99 +1245,3 @@
   - 标签: API, Model Release
   - 评分: 一手 85 / 热度 72 / 综合 73
   - 摘要: The DeepSeek API now supports V4-Pro and V4-Flash, available via both the OpenAI ChatCompletions interface and the Anthropic interface.
-- [DeepSeek-V3.1-Terminus ​](https://api-docs.deepseek.com/updates/)
-  - 公司: DeepSeek
-  - 产品: DeepSeek API
-  - 来源: DeepSeek API Change Log / Global
-  - 类型: Model
-  - 发布时间: 2025-09-22 08:00
-  - 标签: API, Model Release
-  - 评分: 一手 85 / 热度 62 / 综合 61
-  - 摘要: Both deepseek-chat and deepseek-reasoner have been upgraded to DeepSeek-V3.
-- [DeepSeek-V3.1 ​](https://api-docs.deepseek.com/updates/)
-  - 公司: DeepSeek
-  - 产品: DeepSeek API
-  - 来源: DeepSeek API Change Log / Global
-  - 类型: Model
-  - 发布时间: 2025-08-21 08:00
-  - 标签: API, Model Release
-  - 评分: 一手 85 / 热度 62 / 综合 68
-  - 摘要: Both deepseek-chat and deepseek-reasoner have been upgraded to DeepSeek-V3.
-
-## OpenAI
-
-- [OpenAI confirms Astra is an upcoming model while expanding safety testing](https://openai.com/index/responding-next-frontier-critical-cyber-capabilities)
-  - 公司: OpenAI
-  - 产品: Astra / ChatGPT watch
-  - 来源: OpenAI Frontier Model Watch / Global
-  - 类型: Model
-  - 发布时间: 2026-08-07 23:20
-  - 标签: Model Release, Agent, Coding
-  - 评分: 一手 85 / 热度 98 / 综合 78
-  - 摘要: OpenAI says internal evaluations show a major step forward in agentic coding and cybersecurity.
-- [Reasoning effort now defaults to medium](https://developers.openai.com/api/docs/changelog)
-  - 公司: OpenAI
-  - 产品: OpenAI API
-  - 来源: OpenAI API Changelog / Global
-  - 类型: Feature
-  - 发布时间: 2026-04-01 00:00
-  - 标签: API
-  - 评分: 一手 100 / 热度 45 / 综合 59
-  - 摘要: Reasoning effort now defaults to medium.
-- [When image_detail is unset or set to auto , the model now uses original behavior](https://developers.openai.com/api/docs/changelog)
-  - 公司: OpenAI
-  - 产品: OpenAI API
-  - 来源: OpenAI API Changelog / Global
-  - 类型: Feature
-  - 发布时间: 2026-04-01 00:00
-  - 标签: API, Multimodal, Model Release
-  - 评分: 一手 100 / 热度 67 / 综合 66
-  - 摘要: When image_detail is unset or set to auto , the model now uses original behavior.
-- [running agents in controlled sandboxes](https://developers.openai.com/api/docs/changelog)
-  - 公司: OpenAI
-  - 产品: OpenAI API
-  - 来源: OpenAI API Changelog / Global
-  - 类型: Feature
-  - 发布时间: 2026-04-01 00:00
-  - 标签: API, Agent
-  - 评分: 一手 100 / 热度 61 / 综合 63
-  - 摘要: running agents in controlled sandboxes.
-- [Tool search in the Responses API, which lets models defer large tool surfaces until runtime to reduce token usage, prese](https://developers.openai.com/api/docs/changelog)
-  - 公司: OpenAI
-  - 产品: OpenAI API
-  - 来源: OpenAI API Changelog / Global
-  - 类型: Feature
-  - 发布时间: 2026-03-01 00:00
-  - 标签: API, Agent, Search, Model Release
-  - 评分: 一手 100 / 热度 100 / 综合 77
-  - 摘要: Tool search in the Responses API, which lets models defer large tool surfaces until runtime to reduce token usage, preserve cache performance, and improve latency.
-- [Built-in Computer use support in GPT-5](https://developers.openai.com/api/docs/changelog)
-  - 公司: OpenAI
-  - 产品: OpenAI API
-  - 来源: OpenAI API Changelog / Global
-  - 类型: Feature
-  - 发布时间: 2026-03-01 00:00
-  - 标签: API, Agent
-  - 评分: 一手 100 / 热度 71 / 综合 72
-  - 摘要: Built-in Computer use support in GPT-5.
-- [A 1M token context window and native Compaction support for longer-running agent workflows](https://developers.openai.com/api/docs/changelog)
-  - 公司: OpenAI
-  - 产品: OpenAI API
-  - 来源: OpenAI API Changelog / Global
-  - 类型: Feature
-  - 发布时间: 2026-03-01 00:00
-  - 标签: API, Agent
-  - 评分: 一手 100 / 热度 71 / 综合 72
-  - 摘要: A 1M token context window and native Compaction support for longer-running agent workflows.
-
-## ByteDance
-
-- [模型下线公告](https://www.volcengine.com/docs/82379/1350667?lang=zh)
-  - 公司: ByteDance
-  - 产品: Doubao / Ark
-  - 来源: Volcengine Ark Product Announcements / China
-  - 类型: Platform
-  - 发布时间: 2025-12-19 10:00
-  - 标签: API
-  - 评分: 一手 85 / 热度 45 / 综合 54
-  - 摘要: Doubao / Ark official announcement: 模型下线公告.
