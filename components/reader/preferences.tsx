@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Settings2, X } from "lucide-react";
-import { useReader } from "@/reader-state";
-import { controlClass, primaryClass, downloadFile, parseReaderState, presets, topics, text, type ReaderLocale, type ReaderState } from "@/reader-model";
+import { useReader } from "@/components/reader/state";
+import { controlClass, primaryClass, downloadFile, parseReaderState, presets, topics, text, type ReaderLocale, type ReaderState } from "@/components/reader/model";
 
 export function ReaderPreferences({ companies, locale }: { companies: string[]; locale: ReaderLocale }) {
   const { state, ready, identified, name, update, notice, setNotice } = useReader();

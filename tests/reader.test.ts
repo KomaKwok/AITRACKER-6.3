@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildMarkdown, follows, freshReaderState, isSignal, parseReaderState, safeUrl } from "./reader-model";
-import type { Signal } from "./lib/types";
+import { buildMarkdown, follows, freshReaderState, isSignal, parseReaderState, safeUrl } from "../components/reader/model";
+import type { Signal } from "../lib/types";
 
 const signal: Signal = {
   id: "news-1", title: "API update", titleZh: "API 更新", url: "https://example.com/news(1)", sourceId: "official", sourceName: "Official release notes", sourceType: "Official", company: "Provider", product: "API", region: "Global", category: "Feature", publishedAt: "2026-09-10T10:00:00Z", fetchedAt: "2026-09-11T01:00:00Z", summary: "A new capability", tags: ["API"], firstHandScore: 90, heatScore: 30, signalScore: 70, rawContentSnippet: "Release text", dedupeHash: "news-1"

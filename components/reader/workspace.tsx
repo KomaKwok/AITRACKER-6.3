@@ -4,12 +4,12 @@ import Link from "next/link";
 import type { Route } from "next";
 import { ArrowUpRight, BookOpen, FileText, Radio, Sparkles } from "lucide-react";
 import type { Signal, Source } from "@/lib/types";
-import { ReaderFeed, ReaderCard } from "@/reader-feed";
-import { ReaderPreferences } from "@/reader-preferences";
-import { ReaderBrief } from "@/reader-brief";
-import { FinanceFeed, FinanceRow } from "@/reader-finance";
-import { useReader } from "@/reader-state";
-import { controlClass, dateOf, follows, isFinance, isSignal, text, type ReaderLocale, type ReaderView } from "@/reader-model";
+import { ReaderFeed, ReaderCard } from "@/components/reader/feed";
+import { ReaderPreferences } from "@/components/reader/preferences";
+import { ReaderBrief } from "@/components/reader/brief";
+import { FinanceFeed, FinanceRow } from "@/components/reader/finance";
+import { useReader } from "@/components/reader/state";
+import { controlClass, dateOf, follows, isFinance, isSignal, text, type ReaderLocale, type ReaderView } from "@/components/reader/model";
 
 type WorkspaceProps = {
   signals: Signal[];

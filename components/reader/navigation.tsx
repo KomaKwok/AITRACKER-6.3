@@ -3,8 +3,8 @@
 import Link from "next/link";
 import type { Route } from "next";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useReader } from "@/reader-state";
-import { text, type ReaderLocale } from "@/reader-model";
+import { useReader } from "@/components/reader/state";
+import { text, type ReaderLocale } from "@/components/reader/model";
 
 export function ReaderNavigation({ locale }: { locale: ReaderLocale }) {
   const pathname = usePathname();

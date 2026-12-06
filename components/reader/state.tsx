@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { freshReaderState, parseReaderState, text, type ReaderLocale, type ReaderState } from "@/reader-model";
+import { freshReaderState, parseReaderState, text, type ReaderLocale, type ReaderState } from "@/components/reader/model";
 
 type ReaderContextValue = {
   state: ReaderState;

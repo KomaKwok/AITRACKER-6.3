@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Radar } from "lucide-react";
-import { ReaderNavigation } from "@/reader-navigation";
+import { ReaderNavigation } from "@/components/reader/navigation";
 import { LanguageToggle } from "@/components/language-toggle";
 import { RefreshButton } from "@/components/refresh-button";
 import { Locale } from "@/lib/i18n";

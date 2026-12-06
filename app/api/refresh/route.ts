@@ -1,6 +1,6 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import { ensureRefreshCooldownRestored, refreshJob } from "@/lib/radar/refresh-job";
-import { isAllowedRefreshRequest } from "@/refresh-origin";
+import { isAllowedRefreshRequest } from "@/lib/radar/refresh-origin";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";

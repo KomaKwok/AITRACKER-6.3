@@ -2,8 +2,8 @@ import { PriceBoard } from "@/components/price-board";
 import { getPricingEntries } from "@/lib/data/pricing-evidence";
 import { getDictionary } from "@/lib/i18n";
 import { getDashboardData } from "@/lib/radar/repository";
-import { ReaderWorkspace } from "@/reader-workspace";
-import type { ReaderView } from "@/reader-model";
+import { ReaderWorkspace } from "@/components/reader/workspace";
+import type { ReaderView } from "@/components/reader/model";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";

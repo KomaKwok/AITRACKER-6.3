@@ -1,7 +1,7 @@
 import { fetchFirstAvailableText, fetchText, stripHtml, tryParseDateGuess } from "@/lib/radar/adapter-utils";
 import { PriceSnapshotEntry, pricingSnapshot } from "@/lib/data/pricing-snapshot";
 import { readPersistedJson, writePersistedJson } from "@/lib/data/persisted-json";
-import { parseLabeledPriceTable } from "@/pricing-validation";
+import { parseLabeledPriceTable } from "@/lib/pricing/validation";
 
 interface ParsedPrice {
   product: string;

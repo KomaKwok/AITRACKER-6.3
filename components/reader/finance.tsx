@@ -5,9 +5,9 @@ import Link from "next/link";
 import type { Route } from "next";
 import { ArrowUpRight, Database, FlaskConical, Search } from "lucide-react";
 import type { Signal, Source } from "@/lib/types";
-import { ReaderCard } from "@/reader-feed";
-import { useReader } from "@/reader-state";
-import { controlClass, primaryClass, dateOf, follows, text, type ReaderLocale } from "@/reader-model";
+import { ReaderCard } from "@/components/reader/feed";
+import { useReader } from "@/components/reader/state";
+import { controlClass, primaryClass, dateOf, follows, text, type ReaderLocale } from "@/components/reader/model";
 
 type Kind = "All" | "Benchmark" | "Dataset";
 type Origin = "All" | "hf-finance-papers" | "hf-finance-datasets";

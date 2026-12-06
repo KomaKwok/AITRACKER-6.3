@@ -1,6 +1,6 @@
 import { CheckCircle2, Clock3, ExternalLink, ShieldAlert } from "lucide-react";
 import { PriceSnapshotEntry } from "@/lib/data/pricing-snapshot";
-import { pricingState } from "@/pricing-validation";
+import { pricingState } from "@/lib/pricing/validation";
 
 function formatDateTime(value: string | null | undefined, locale: "zh" | "en") {
   if (!value || !Number.isFinite(Date.parse(value))) return locale === "zh" ? "暂无" : "Not available";
