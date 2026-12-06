@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Settings2, X } from "lucide-react";
-import { useReader } from "@/reader-state";
-import { controlClass, primaryClass, downloadFile, parseReaderState, presets, topics, text, type ReaderLocale, type ReaderState } from "@/reader-model";
+import { useReader } from "@/components/reader/state";
+import { controlClass, primaryClass, downloadFile, parseReaderState, presets, topics, text, type ReaderLocale, type ReaderState } from "@/components/reader/model";
 
 export function ReaderPreferences({ companies, locale }: { companies: string[]; locale: ReaderLocale }) {
   const { state, ready, identified, name, update, notice, setNotice } = useReader();
@@ -28,7 +28,7 @@ export function ReaderPreferences({ companies, locale }: { companies: string[]; 
   }, []);
   return <>
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <div className="text-sm text-slate-500">{!ready ? text(locale, "正在载入个人阅读状态…", "Loading reading preferences…") : identified ? `${name} · ${text(locale, "个人阅读空间", "Personal reading space")}` : text(locale, "本机阅读空间 · 未识别内部身份", "Local reading space · identity unavailable")}</div>
+      <div className="text-sm text-slate-500">{!ready ? text(locale, "正在载入个人阅读状态…", "Loading reading preferences…") : identified ? `${name} · ${text(locale, "个人阅读空间", "Personal reading space")}` : text(locale, "本机阅读空间（偏好只保存在当前浏览器）", "Local reading space (preferences stay in this browser)")}</div>
       <button disabled={!ready} className={`${controlClass} inline-flex items-center gap-2`} onClick={open}><Settings2 className="h-4 w-4" />{text(locale, "关注设置", "Follow settings")}{ready && <span className="text-xs text-slate-400">{state.companies.length + state.topics.length}</span>}</button>
     </div>
     {notice && <div role="status" className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-900"><p>{notice}</p><button aria-label={text(locale, "关闭提示", "Dismiss notice")} onClick={() => setNotice("")} className="rounded p-1"><X className="h-4 w-4" /></button></div>}

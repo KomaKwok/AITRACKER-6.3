@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { RefreshController } from "@/components/refresh-controller";
 import { AppShell } from "@/components/app-shell";
 import { getDictionary } from "@/lib/i18n";
-import { ReaderProvider } from "@/reader-state";
+import { ReaderProvider } from "@/components/reader/state";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI Radar",
+  title: "AITracker",
   description: "面向内部同事的 AI 动态、研究论文、模型价格与个人简报工作台。"
 };
 

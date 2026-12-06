@@ -1,6 +1,6 @@
 import { getDictionary } from "@/lib/i18n";
 import { getDashboardData } from "@/lib/radar/repository";
-import { ReaderWorkspace } from "@/reader-workspace";
+import { ReaderWorkspace } from "@/components/reader/workspace";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";

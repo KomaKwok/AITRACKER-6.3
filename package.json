@@ -1,5 +1,5 @@
 {
-  "name": "ai-radar",
+  "name": "aitracker",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -7,12 +7,12 @@
   },
   "scripts": {
     "dev": "next dev --turbopack",
-    "clean": "powershell -Command \"if (Test-Path .next) { Remove-Item -Recurse -Force .next }\"",
+    "clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\"",
     "build": "next build",
     "start": "node scripts/start-with-refresh.mjs",
     "start:next": "next start",
     "lint": "next lint",
-    "test": "tsx --test tests/*.test.ts *.test.ts",
+    "test": "tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
     "seed": "tsx scripts/seed.ts",
     "fetch": "tsx scripts/fetch.ts",

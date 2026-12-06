@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { ArrowDown, ArrowUp, Copy, Download, FileText, Trash2 } from "lucide-react";
-import { useReader } from "@/reader-state";
-import { ReaderCard } from "@/reader-feed";
-import { buildMarkdown, controlClass, primaryClass, dateOf, downloadFile, text, titleOf, type ReaderLocale } from "@/reader-model";
+import { useReader } from "@/components/reader/state";
+import { ReaderCard } from "@/components/reader/feed";
+import { buildMarkdown, controlClass, primaryClass, dateOf, downloadFile, text, titleOf, type ReaderLocale } from "@/components/reader/model";
 
 export function ReaderBrief({ locale }: { locale: ReaderLocale }) {
   const { state, ready, update, setNotice } = useReader();

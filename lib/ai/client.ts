@@ -1,4 +1,4 @@
-import { createAiBudget, type AiBudget } from "@/ai-budget";
+import { createAiBudget, type AiBudget } from "@/lib/ai/budget";
 import { summarizeSnippet, suggestTags } from "@/lib/ai/fallback";
 import { DashboardBrief, Signal, Tag } from "@/lib/types";
 import { buildFallbackBrief, selectBriefSignals } from "@/lib/radar/brief";

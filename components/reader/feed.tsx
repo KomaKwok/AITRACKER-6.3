@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Bookmark, Check, ExternalLink, FilePlus2, Search } from "lucide-react";
 import type { Signal, Tag } from "@/lib/types";
-import { useReader } from "@/reader-state";
-import { controlClass, primaryClass, dateOf, follows, reasonFor, safeUrl, text, titleOf, topics, type ReaderLocale } from "@/reader-model";
+import { useReader } from "@/components/reader/state";
+import { controlClass, primaryClass, dateOf, follows, reasonFor, safeUrl, text, titleOf, topics, type ReaderLocale } from "@/components/reader/model";
 
 export function SignalActions({ signal, locale }: { signal: Signal; locale: ReaderLocale }) {
   const { state, update, ready, setNotice } = useReader();

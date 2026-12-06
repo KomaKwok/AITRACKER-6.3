@@ -1,19 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createAiBudget } from "./ai-budget";
-import { parseLabeledPriceTable, pricingState } from "./pricing-validation";
-import { parseDateGuess } from "./lib/radar/adapter-utils";
-import { formatRelativeDate, withinDays } from "./lib/utils";
-import { calculateFreshnessScore } from "./lib/radar/scoring";
-import { pricingSnapshot } from "./lib/data/pricing-snapshot";
-import { filterSignals } from "./lib/radar/repository";
-import { selectBriefSignals } from "./lib/radar/brief";
-import { selectDashboardSections } from "./lib/radar/dashboard";
-import { GET as cron } from "./app/api/cron/fetch/route";
-import { POST as refresh } from "./app/api/refresh/route";
+import { createAiBudget } from "../lib/ai/budget";
+import { parseLabeledPriceTable, pricingState } from "../lib/pricing/validation";
+import { parseDateGuess } from "../lib/radar/adapter-utils";
+import { formatRelativeDate, withinDays } from "../lib/utils";
+import { calculateFreshnessScore } from "../lib/radar/scoring";
+import { pricingSnapshot } from "../lib/data/pricing-snapshot";
+import { filterSignals } from "../lib/radar/repository";
+import { selectBriefSignals } from "../lib/radar/brief";
+import { selectDashboardSections } from "../lib/radar/dashboard";
+import { GET as cron } from "../app/api/cron/fetch/route";
+import { POST as refresh } from "../app/api/refresh/route";
 import { NextRequest } from "next/server";
-import { isAllowedRefreshRequest } from "./refresh-origin";
-import type { Signal } from "./lib/types";
+import { isAllowedRefreshRequest } from "../lib/radar/refresh-origin";
+import type { Signal } from "../lib/types";
 
 function signal(id: string, publishedAt: string): Signal {
   return { id, title: id, publishedAt, fetchedAt: new Date().toISOString(), url: `https://openai.com/${id}`,

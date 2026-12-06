@@ -17,7 +17,7 @@ export const dictionary = {
       method: "\u65b9\u6cd5\u8bf4\u660e"
     },
     app: {
-      title: "AI Radar",
+      title: "AITracker",
       subtitle: "\u8ffd\u8e2a\u5168\u7403\u4e0e\u4e2d\u56fd\u5e02\u573a\u7684\u4e00\u624b AI \u4ea7\u54c1\u4fe1\u53f7",
       switchToZh: "\u4e2d\u6587",
       switchToEn: "English"
@@ -78,11 +78,11 @@ export const dictionary = {
       eyebrow: "\u4fe1\u53f7\u6e90",
       title: "\u5df2\u914d\u7f6e\u7684\u8ffd\u8e2a\u6765\u6e90",
       description:
-        "AI Radar \u4f18\u5148\u4f7f\u7528\u5b98\u65b9\u4ea7\u54c1\u9875\u9762\u3001\u516c\u5f00\u5f00\u53d1\u8005\u751f\u6001\u548c\u8f7b\u91cf\u9002\u914d\u5668\uff0c\u800c\u4e0d\u662f\u8106\u5f31\u7684\u767b\u5f55\u722c\u866b\u3002\u6bcf\u4e2a\u6765\u6e90\u90fd\u5c55\u793a\u4f18\u5148\u7ea7\u3001\u6293\u53d6\u65b9\u5f0f\u3001\u72b6\u6001\u548c\u6700\u540e\u6293\u53d6\u65f6\u95f4\u3002"
+        "AITracker \u4f18\u5148\u4f7f\u7528\u5b98\u65b9\u4ea7\u54c1\u9875\u9762\u3001\u516c\u5f00\u5f00\u53d1\u8005\u751f\u6001\u548c\u8f7b\u91cf\u9002\u914d\u5668\uff0c\u800c\u4e0d\u662f\u8106\u5f31\u7684\u767b\u5f55\u722c\u866b\u3002\u6bcf\u4e2a\u6765\u6e90\u90fd\u5c55\u793a\u4f18\u5148\u7ea7\u3001\u6293\u53d6\u65b9\u5f0f\u3001\u72b6\u6001\u548c\u6700\u540e\u6293\u53d6\u65f6\u95f4\u3002"
     },
     methodPage: {
       eyebrow: "\u5173\u4e8e / \u65b9\u6cd5",
-      title: "AI Radar \u5982\u4f55\u5b9a\u4e49 AI \u52a8\u6001\u8ffd\u8e2a",
+      title: "AITracker \u5982\u4f55\u5b9a\u4e49 AI \u52a8\u6001\u8ffd\u8e2a",
       intro:
         "\u8fd9\u4e2a MVP \u628a AI \u52a8\u6001\u5b9a\u4e49\u4e3a\u4e00\u624b\u4ea7\u54c1\u4e0e\u80fd\u529b\u4fe1\u53f7\uff0c\u800c\u4e0d\u662f\u6cdb\u5a92\u4f53\u62a5\u9053\u3002\u6700\u6709\u4ef7\u503c\u7684\u66f4\u65b0\u901a\u5e38\u6765\u81ea\u5b98\u65b9\u53d1\u5e03\u9762\u3001GitHub \u53d1\u5e03\u52a8\u6001\uff0c\u4ee5\u53ca\u80fd\u9a8c\u8bc1\u751f\u6001\u70ed\u5ea6\u7684\u5f00\u53d1\u8005\u793e\u533a\u3002",
       whyTitle: "\u4e3a\u4ec0\u4e48\u4f18\u5148\u4e00\u624b\u6765\u6e90",
@@ -134,7 +134,7 @@ export const dictionary = {
       method: "Method"
     },
     app: {
-      title: "AI Radar",
+      title: "AITracker",
       subtitle: "Track first-hand AI product signals across global and China markets",
       switchToZh: "\u4e2d\u6587",
       switchToEn: "English"
@@ -150,7 +150,7 @@ export const dictionary = {
       eyebrow: "Continuous tracking",
       heroTitle: "Track first-hand AI product signals before they flatten into generic news.",
       heroDescription:
-        "AI Radar prioritizes official release surfaces, GitHub developer motion, and high-signal ecosystem channels so reviewers can instantly see ongoing tracking capability.",
+        "AITracker prioritizes official release surfaces, GitHub developer motion, and high-signal ecosystem channels so reviewers can instantly see ongoing tracking capability.",
       coverage: "Source coverage",
       officialMix: "Official-heavy mix",
       lastRefresh: "Last refresh",
@@ -196,11 +196,11 @@ export const dictionary = {
       eyebrow: "Sources",
       title: "Configured source coverage",
       description:
-        "AI Radar favors official product surfaces, public developer ecosystems, and lightweight adapters over brittle scraping. Each source shows priority, fetch strategy, status, and last fetch time."
+        "AITracker favors official product surfaces, public developer ecosystems, and lightweight adapters over brittle scraping. Each source shows priority, fetch strategy, status, and last fetch time."
     },
     methodPage: {
       eyebrow: "About / Method",
-      title: "How AI Radar defines AI dynamics tracking",
+      title: "How AITracker defines AI dynamics tracking",
       intro:
         "This MVP treats AI dynamics as first-hand product and capability signals, not broad media coverage. The highest-value updates come from official release surfaces, GitHub release activity, and developer communities that validate ecosystem traction.",
       whyTitle: "Why first-hand sources win",

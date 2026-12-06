@@ -10,7 +10,7 @@ import { writeRadarExports } from "@/lib/radar/export";
 import { mergeSourceHistory } from "@/lib/radar/retention";
 import { calculateFirstHandScore, calculateHeatScore, calculateSignalScore } from "@/lib/radar/scoring";
 import { Signal, Source, Tag } from "@/lib/types";
-import { createAiBudget, type AiBudget } from "@/ai-budget";
+import { createAiBudget, type AiBudget } from "@/lib/ai/budget";
 import { dateTimestamp, sourceTrack } from "@/lib/utils";
 
 interface RefreshOptions {
